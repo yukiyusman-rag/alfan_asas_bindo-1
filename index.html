@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Bahasa Indonesia Kelas 3 — SAS Ganjil SD Pelita Atsiri Permai</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+          BI3
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">Kuis Bahasa Indonesia Kelas 3</h1>
+          <p class="text-[11px] text-slate-500 truncate hidden sm:block">SAS Ganjil • SD Pelita Atsiri Permai (30 Indikator)</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher (Desktop) -->
+      <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl gap-1" aria-label="Navigasi Mode">
+        <button id="navHomeBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Peta Materi</button>
+        <button id="navPracticeBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Mode Latihan</button>
+        <button id="navExamBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Simulasi Ujian</button>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div id="examTimerBadge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-mono text-xs font-bold">
+          <span>⏱</span>
+          <span id="examTimerText">60:00</span>
+        </div>
+
+        <button id="copyHtmlBtn" title="Salin seluruh kode index.html" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors">
+          <span>📋</span>
+          <span>Copy HTML</span>
+        </button>
+
+        <button id="downloadHtmlBtn" title="Unduh file index.html" class="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors">
+          <span>⬇️</span>
+          <span>Unduh</span>
+        </button>
+
+        <button id="openSettingsBtn" title="Pengaturan Gemini API Key" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors">
+          <span>⚙️</span>
+          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+        </button>
+
+        <button id="openResetBtn" title="Reset Progres" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium transition-colors">
+          <span>↺</span>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Mode Bar -->
+    <div class="md:hidden border-t border-slate-100 px-3 py-1.5 flex items-center justify-between gap-1 bg-slate-50">
+      <div class="flex items-center gap-1 flex-1">
+        <button id="navHomeBtnMobile" class="flex-1 py-1 rounded-md text-xs font-semibold text-center transition-all">Materi</button>
+        <button id="navPracticeBtnMobile" class="flex-1 py-1 rounded-md text-xs font-semibold text-center transition-all">Latihan</button>
+        <button id="navExamBtnMobile" class="flex-1 py-1 rounded-md text-xs font-semibold text-center transition-all">Ujian</button>
+      </div>
+      <button id="copyHtmlBtnMobile" class="px-2 py-1 rounded-md border border-slate-200 bg-white text-[11px] font-medium text-slate-700">📋 HTML</button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="app" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5"></main>
+
+  <!-- Slide-over AI Tutor Panel -->
+  <div id="tutorOverlay" class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="tutorDrawer" class="fixed top-0 right-0 z-50 h-full w-full sm:w-[420px] bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-indigo-600 text-white">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🤖</span>
+        <div>
+          <h2 class="text-sm font-bold leading-tight">Tutor AI Bahasa Indonesia</h2>
+          <p id="tutorContextLabel" class="text-[11px] text-indigo-100">Membaca konteks soal aktif</p>
+        </div>
+      </div>
+      <button id="closeTutorBtn" class="w-8 h-8 rounded-lg hover:bg-indigo-500 flex items-center justify-center text-white font-bold">✕</button>
+    </div>
+
+    <div id="tutorMessages" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-3 bg-slate-50 text-sm">
+      <!-- Dynamic chat messages -->
+    </div>
+
+    <div class="p-3 border-t border-slate-200 bg-white space-y-2.5">
+      <div class="flex flex-wrap gap-1.5">
+        <button data-quick-prompt="Jelaskan dengan analogi sederhana" class="quick-prompt-btn text-[11px] px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium border border-indigo-200 transition-colors">💡 Analogi sederhana</button>
+        <button data-quick-prompt="Kenapa jawaban saya kurang lengkap?" class="quick-prompt-btn text-[11px] px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium border border-indigo-200 transition-colors">🔍 Cek kekurangan</button>
+        <button data-quick-prompt="Beri contoh kasus lain yang mirip" class="quick-prompt-btn text-[11px] px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium border border-indigo-200 transition-colors">📝 Contoh lain</button>
+        <button data-quick-prompt="Beri tips mudah mengingat materi ini" class="quick-prompt-btn text-[11px] px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium border border-indigo-200 transition-colors">🧠 Tips hafalan</button>
+      </div>
+      <form id="tutorForm" class="flex gap-2">
+        <input id="tutorInput" type="text" placeholder="Tanya Tutor AI tentang soal ini..." class="flex-1 px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition-colors shrink-0">Kirim</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Settings Modal (API Key) -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-5 space-y-4 animate-fade">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">⚙️ Pengaturan Gemini API Key</h3>
+        <button id="closeSettingsBtn" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Masukkan Gemini API Key pribadi Anda untuk mengaktifkan <strong>Penilaian Esai Semantik AI</strong> dan <strong>Tutor AI</strong>. Key disimpan aman hanya di browser Anda (<code class="bg-slate-100 px-1 rounded">localStorage</code>). Tanpa API Key, aplikasi tetap berjalan penuh dengan mode <em>Self-Assessment Checklist</em>.
+      </p>
+      <div class="space-y-1.5">
+        <label for="apiKeyInput" class="block text-xs font-semibold text-slate-700">Gemini API Key</label>
+        <input id="apiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+      <div class="flex items-center justify-between pt-2 gap-2">
+        <button id="clearApiKeyBtn" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors">Hapus Key</button>
+        <div class="flex gap-2">
+          <button id="cancelSettingsBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Batal</button>
+          <button id="saveApiKeyBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">Simpan Key</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4 animate-fade">
+      <h3 class="text-base font-bold text-slate-900">Reset Semua Progres?</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Seluruh jawaban Latihan, hasil Simulasi Ujian, dan skor yang tersimpan di browser akan dihapus. Pengaturan API Key tidak akan terhapus.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelResetBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Batal</button>
+        <button id="confirmResetBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Ya, Reset Progres</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Capture pristine initial HTML before dynamic rendering for Copy HTML / Download
+    let PRISTINE_HTML = "";
+    document.addEventListener("DOMContentLoaded", () => {
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    });
+
+    // =========================================================================
+    // 1. SVG ILLUSTRATIONS (100% Standalone, Zero External Images)
+    // =========================================================================
+    const SVGS = {
+      setagen: `
+        <svg viewBox="0 0 360 170" class="w-full max-w-sm mx-auto rounded-xl border border-amber-200 bg-amber-50/70">
+          <rect width="360" height="170" fill="#fffbeb"/>
+          <text x="180" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Ilustrasi Pakaian Adat Jawa (Kebaya &amp; Jarik)</text>
+          <!-- Person silhouette wearing Kebaya & Setagen -->
+          <circle cx="105" cy="52" r="14" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <path d="M93 48 Q105 34 117 48" fill="#451a03"/>
+          <!-- Kebaya top -->
+          <path d="M84 70 L126 70 L132 108 L78 108 Z" fill="#ec4899" stroke="#9d174d" stroke-width="2"/>
+          <!-- Setagen (long cloth belt wrapped around waist) -->
+          <rect x="80" y="98" width="50" height="14" rx="2" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+          <line x1="82" y1="103" x2="128" y2="103" stroke="#78350f" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="82" y1="107" x2="128" y2="107" stroke="#78350f" stroke-width="1" stroke-dasharray="3,2"/>
+          <!-- Jarik skirt -->
+          <path d="M80 112 L130 112 L134 156 L76 156 Z" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+          <path d="M85 122 L125 122 M83 135 L127 135 M81 148 L129 148" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <!-- Arrow pointing to Setagen -->
+          <line x1="185" y1="105" x2="136" y2="105" stroke="#dc2626" stroke-width="2.5"/>
+          <polygon points="136,105 144,100 144,110" fill="#dc2626"/>
+          <rect x="188" y="83" width="154" height="44" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="265" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Kain lilit di pinggang</text>
+          <text x="265" y="117" text-anchor="middle" font-size="10" fill="#64748b">(Mengencangkan kain jarik)</text>
+        </svg>
+      `,
+      setagenExam: `
+        <svg viewBox="0 0 360 160" class="w-full max-w-sm mx-auto rounded-xl border border-amber-200 bg-amber-50/70">
+          <rect width="360" height="160" fill="#fefce8"/>
+          <text x="180" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e">Gulungan Kain Panjang Tradisional</text>
+          <!-- Rolled cloth -->
+          <ellipse cx="110" cy="88" rx="34" ry="34" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+          <ellipse cx="110" cy="88" rx="22" ry="22" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+          <ellipse cx="110" cy="88" rx="10" ry="10" fill="#fde68a" stroke="#78350f" stroke-width="1.5"/>
+          <!-- Unrolled tail -->
+          <path d="M110 122 L285 122 L285 95 L140 95" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+          <line x1="142" y1="104" x2="282" y2="104" stroke="#fef3c7" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <line x1="142" y1="113" x2="282" y2="113" stroke="#fef3c7" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <text x="215" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">Dililitkan di perut/pinggang</text>
+          <text x="215" y="80" text-anchor="middle" font-size="10" fill="#92400e">saat memakai kebaya &amp; jarik</text>
+        </svg>
+      `,
+      halte: `
+        <svg viewBox="0 0 360 175" class="w-full max-w-sm mx-auto rounded-xl border border-sky-200 bg-sky-50">
+          <rect width="360" height="175" fill="#e0f2fe"/>
+          <rect x="0" y="135" width="360" height="40" fill="#64748b"/>
+          <line x1="0" y1="155" x2="360" y2="155" stroke="#f8fafc" stroke-width="2" stroke-dasharray="14,10"/>
+          <!-- Shelter -->
+          <rect x="40" y="45" width="160" height="12" rx="3" fill="#0284c7"/>
+          <rect x="52" y="57" width="8" height="78" fill="#334155"/>
+          <rect x="180" y="57" width="8" height="78" fill="#334155"/>
+          <rect x="65" y="108" width="110" height="10" rx="2" fill="#f59e0b"/>
+          <rect x="75" y="118" width="6" height="17" fill="#78350f"/>
+          <rect x="160" y="118" width="6" height="17" fill="#78350f"/>
+          <!-- Sign -->
+          <rect x="215" y="52" width="4" height="83" fill="#334155"/>
+          <rect x="202" y="34" width="32" height="24" rx="4" fill="#0369a1" stroke="#ffffff" stroke-width="2"/>
+          <text x="218" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">BUS</text>
+          <!-- Bus approaching -->
+          <rect x="252" y="78" width="90" height="48" rx="8" fill="#eab308" stroke="#854d0e" stroke-width="2"/>
+          <rect x="260" y="86" width="22" height="16" rx="2" fill="#bae6fd"/>
+          <rect x="286" y="86" width="22" height="16" rx="2" fill="#bae6fd"/>
+          <rect x="312" y="86" width="22" height="16" rx="2" fill="#bae6fd"/>
+          <circle cx="272" cy="128" r="9" fill="#1e293b"/>
+          <circle cx="322" cy="128" r="9" fill="#1e293b"/>
+        </svg>
+      `,
+      stasiun: `
+        <svg viewBox="0 0 360 175" class="w-full max-w-sm mx-auto rounded-xl border border-emerald-200 bg-emerald-50">
+          <rect width="360" height="175" fill="#ecfdf5"/>
+          <!-- Building -->
+          <rect x="30" y="45" width="130" height="80" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+          <polygon points="22,45 95,18 168,45" fill="#059669"/>
+          <rect x="72" y="85" width="46" height="40" fill="#a7f3d0" stroke="#047857" stroke-width="2"/>
+          <rect x="52" y="52" width="86" height="20" rx="3" fill="#065f46"/>
+          <text x="95" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">PERON KERETA</text>
+          <!-- Tracks -->
+          <rect x="0" y="135" width="360" height="8" fill="#475569"/>
+          <line x1="0" y1="143" x2="360" y2="143" stroke="#94a3b8" stroke-width="3" stroke-dasharray="10,8"/>
+          <!-- Train -->
+          <rect x="175" y="75" width="165" height="52" rx="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+          <rect x="188" y="86" width="30" height="18" rx="3" fill="#dbeafe"/>
+          <rect x="226" y="86" width="30" height="18" rx="3" fill="#dbeafe"/>
+          <rect x="264" y="86" width="30" height="18" rx="3" fill="#dbeafe"/>
+          <circle cx="205" cy="130" r="8" fill="#1e293b"/>
+          <circle cx="255" cy="130" r="8" fill="#1e293b"/>
+          <circle cx="305" cy="130" r="8" fill="#1e293b"/>
+        </svg>
+      `,
+      pemandangan: `
+        <svg viewBox="0 0 360 175" class="w-full max-w-sm mx-auto rounded-xl border border-sky-200">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+          </defs>
+          <rect width="360" height="175" fill="url(#skyGrad)"/>
+          <circle cx="295" cy="40" r="22" fill="#fde047"/>
+          <ellipse cx="85" cy="38" rx="28" ry="12" fill="#ffffff" opacity="0.9"/>
+          <ellipse cx="105" cy="34" rx="20" ry="10" fill="#ffffff" opacity="0.9"/>
+          <!-- Mountains -->
+          <polygon points="0,130 95,55 190,130" fill="#15803d"/>
+          <polygon points="120,130 235,45 350,130" fill="#166534"/>
+          <!-- Meadow & River -->
+          <rect x="0" y="125" width="360" height="50" fill="#4ade80"/>
+          <path d="M160 125 Q185 150 130 175 L200 175 Q235 150 190 125 Z" fill="#0ea5e9"/>
+          <!-- Tree & Flowers -->
+          <rect x="44" y="102" width="10" height="32" fill="#78350f"/>
+          <circle cx="49" cy="92" r="20" fill="#16a34a"/>
+          <circle cx="275" cy="150" r="4" fill="#f43f5e"/>
+          <circle cx="295" cy="158" r="4" fill="#facc15"/>
+          <circle cx="315" cy="146" r="4" fill="#ec4899"/>
+        </svg>
+      `,
+      hujanPelangi: `
+        <svg viewBox="0 0 360 175" class="w-full max-w-sm mx-auto rounded-xl border border-indigo-200">
+          <rect width="360" height="175" fill="#e0e7ff"/>
+          <!-- Rainbow -->
+          <path d="M40 140 A140 110 0 0 1 320 140" fill="none" stroke="#ef4444" stroke-width="8"/>
+          <path d="M48 140 A132 102 0 0 1 312 140" fill="none" stroke="#f59e0b" stroke-width="8"/>
+          <path d="M56 140 A124 94 0 0 1 304 140" fill="none" stroke="#eab308" stroke-width="8"/>
+          <path d="M64 140 A116 86 0 0 1 296 140" fill="none" stroke="#22c55e" stroke-width="8"/>
+          <path d="M72 140 A108 78 0 0 1 288 140" fill="none" stroke="#3b82f6" stroke-width="8"/>
+          <!-- Ground -->
+          <rect x="0" y="136" width="360" height="39" fill="#22c55e"/>
+          <!-- Clouds -->
+          <ellipse cx="65" cy="136" rx="30" ry="15" fill="#ffffff"/>
+          <ellipse cx="295" cy="136" rx="30" ry="15" fill="#ffffff"/>
+          <circle cx="180" cy="65" r="18" fill="#fde047"/>
+        </svg>
+      `,
+      posterSampah: `
+        <svg viewBox="0 0 320 185" class="w-full max-w-xs mx-auto rounded-xl border-4 border-emerald-600 bg-white shadow-sm">
+          <rect width="320" height="185" fill="#ecfdf5"/>
+          <rect x="0" y="0" width="320" height="36" fill="#059669"/>
+          <text x="160" y="23" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">JAGA KEBERSIHAN SEKOLAH!</text>
+          <!-- Trash Bin -->
+          <rect x="125" y="75" width="70" height="72" rx="6" fill="#10b981" stroke="#065f46" stroke-width="2.5"/>
+          <rect x="118" y="65" width="84" height="12" rx="4" fill="#047857"/>
+          <line x1="143" y1="88" x2="143" y2="135" stroke="#ecfdf5" stroke-width="3" stroke-linecap="round"/>
+          <line x1="160" y1="88" x2="160" y2="135" stroke="#ecfdf5" stroke-width="3" stroke-linecap="round"/>
+          <line x1="177" y1="88" x2="177" y2="135" stroke="#ecfdf5" stroke-width="3" stroke-linecap="round"/>
+          <!-- Falling paper -->
+          <rect x="150" y="42" width="16" height="16" rx="2" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" transform="rotate(15 158 50)"/>
+          <text x="160" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Buanglah Sampah pada Tempatnya</text>
+        </svg>
+      `,
+      posterHematAir: `
+        <svg viewBox="0 0 320 185" class="w-full max-w-xs mx-auto rounded-xl border-4 border-sky-600 bg-white shadow-sm">
+          <rect width="320" height="185" fill="#f0f9ff"/>
+          <rect x="0" y="0" width="320" height="36" fill="#0284c7"/>
+          <text x="160" y="23" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">HEMAT AIR, SELAMATKAN BUMI!</text>
+          <!-- Faucet & Drop -->
+          <path d="M90 68 L160 68 Q175 68 175 83 L175 94" fill="none" stroke="#475569" stroke-width="14" stroke-linecap="round"/>
+          <rect x="122" y="50" width="26" height="8" rx="3" fill="#0369a1"/>
+          <path d="M175 104 Q192 128 175 142 Q158 128 175 104 Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+          <text x="160" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Matikan Keran Setelah Digunakan</text>
+        </svg>
+      `
+    };
+
+    // =========================================================================
+    // 2. CURRICULUM CHAPTERS & COMPLETE QUESTION BANKS (30 Practice + 30 Exam)
+    // =========================================================================
+    const CHAPTERS = [
+      { id: "bab1", name: "Bab 1: Pakaian Adat, Bacaan & Tokoh", color: "amber", desc: "Kosakata kebaya & setagen, isi teks bacaan, serta mengidentifikasi nama dan sifat tokoh." },
+      { id: "bab2", name: "Bab 2: Surat Pribadi & Kata Ajaib", color: "indigo", desc: "Struktur surat pribadi (tempat/tanggal, salam pembuka, sapaan, pengirim) dan kata ajaib (tolong, maaf, terima kasih, permisi)." },
+      { id: "bab3", name: "Bab 3: Fasilitas Umum, Profesi, Poster & Kalimat", color: "emerald", desc: "Bandara, loket, fasilitas umum, kosakata berlalu-lalang, arsitek, poster, serta kalimat aktif & pasif." },
+      { id: "bab4", name: "Bab 4: Puisi, Majas Hiperbol & Ide Pokok", color: "rose", desc: "Sinonim dalam puisi, isi puisi, tugas polisi, majas hiperbol, menulis puisi, dan menentukan ide pokok paragraf." }
+    ];
+
+    const PRACTICE_QUESTIONS = [
+      // --- PILIHAN GANDA 1-15 ---
+      {
+        id: "p_pg_1", number: 1, kisiNo: 1, type: "pg", chapter: "bab1",
+        indicator: "Disajikan teks bacaan murid dapat mengetahui arti kosakata kebaya",
+        stimulus: `<div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800"><strong>Bacalah teks berikut!</strong><br>Pada hari Kartini, Ibu dan Sari mengenakan pakaian adat Jawa. Ibu memakai <strong>kebaya</strong> berwarna merah marun yang dipadukan dengan kain jarik batik yang anggun.</div>`,
+        question: "Arti kata <strong>kebaya</strong> pada bacaan di atas adalah ....",
+        options: [
+          "celana panjang tradisional untuk pria",
+          "baju tradisional wanita Indonesia yang berlengan panjang",
+          "topi adat yang terbuat dari anyaman bambu",
+          "sepatu khusus untuk menari di panggung"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Celana panjang tradisional pria bukan kebaya.",
+          "Benar! Kebaya adalah baju tradisional wanita Indonesia yang umumnya berlengan panjang dan dipadukan dengan kain jarik.",
+          "Salah. Penutup kepala dari anyaman bambu disebut caping atau blangkon (dari kain).",
+          "Salah. Kebaya adalah pakaian atasan, bukan alas kaki."
+        ],
+        theory: "Dalam KBBI, <strong>kebaya</strong> berarti baju (pakaian) tradisional wanita Indonesia yang berlengan panjang, dikenakan bersama kain panjang atau jarik."
+      },
+      {
+        id: "p_pg_2", number: 2, kisiNo: 2, type: "pg", chapter: "bab1",
+        indicator: "Disajikan gambar murid dapat mengetahui setagen",
+        stimulus: SVGS.setagen,
+        question: "Perhatikan gambar di atas! Kain panjang yang dililitkan di pinggang untuk mengencangkan kain jarik disebut ....",
+        options: ["selendang", "setagen", "udeng", "beskap"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Selendang adalah kain panjang yang disampirkan di bahu.",
+          "Benar! Setagen adalah kain tenun panjang yang dililitkan di pinggang/perut untuk mengencangkan kain jarik.",
+          "Salah. Udeng adalah ikat kepala tradisional.",
+          "Salah. Beskap adalah baju atasan adat pria Jawa."
+        ],
+        theory: "<strong>Setagen</strong> adalah kain panjang (biasanya selebar ±15 cm dan panjang beberapa meter) yang dililitkan erat di pinggang/perut agar kain jarik tidak mudah lepas."
+      },
+      {
+        id: "p_pg_3", number: 3, kisiNo: 3, type: "pg", chapter: "bab1",
+        indicator: "Disajikan teks bacaan murid dapat mengetahui nama tokoh pada teks bacaan",
+        stimulus: `<div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800"><strong>Bacalah cerita berikut!</strong><br>Pagi itu, Bima bersiap pergi ke rumah kakek di desa. Sebelum berangkat, Bima berpamitan kepada Ayah dan Ibu. Di perjalanan, Bima melihat pemandangan sawah yang hijau.</div>`,
+        question: "Siapa nama tokoh utama yang pergi ke rumah kakek pada bacaan di atas?",
+        options: ["Ayah", "Kakek", "Bima", "Ibu"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Ayah adalah orang tua yang berpamitan dengan Bima di rumah.",
+          "Salah. Kakek adalah tujuan kunjungan, bukan yang melakukan perjalanan.",
+          "Benar! Bima adalah tokoh utama yang diceritakan bersiap dan pergi ke rumah kakek.",
+          "Salah. Ibu hanya diceritakan saat Bima berpamitan."
+        ],
+        theory: "<strong>Tokoh</strong> adalah pelaku atau orang yang mengalami peristiwa dalam sebuah cerita. Tokoh utama adalah tokoh yang paling sering muncul dan menjadi pusat cerita."
+      },
+      {
+        id: "p_pg_4", number: 4, kisiNo: 4, type: "pg", chapter: "bab2",
+        indicator: "Disajikan contoh surat pribadi murid dapat mengetahui tempat dan tanggal pada surat",
+        stimulus: `<div class="p-3 bg-indigo-50/70 border border-indigo-200 rounded-xl text-xs sm:text-sm leading-relaxed font-serif text-slate-800">
+          <div class="text-right font-sans text-xs text-slate-600 mb-2">Bogor, 14 Oktober 2026</div>
+          <div>Halo sahabatku, Rania!</div>
+          <p class="mt-1">Apa kabarmu di Bandung? Semoga kamu selalu sehat. Minggu depan aku akan berkunjung ke rumahmu.</p>
+          <div class="mt-3 text-right">Sahabatmu,<br><strong>Nadia</strong></div>
+        </div>`,
+        question: "Berdasarkan contoh surat pribadi di atas, tempat dan tanggal penulisan surat adalah ....",
+        options: [
+          "Bandung, 14 Oktober 2026",
+          "Bogor, 14 Oktober 2026",
+          "Jakarta, 15 Oktober 2026",
+          "Bogor, Minggu depan"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Bandung adalah kota tempat tinggal penerima surat (Rania).",
+          "Benar! Di bagian kanan atas surat tertulis 'Bogor, 14 Oktober 2026' sebagai tempat dan tanggal surat ditulis.",
+          "Salah. Tidak ada keterangan Jakarta atau 15 Oktober pada surat.",
+          "Salah. 'Minggu depan' adalah rencana waktu berkunjung, bukan tanggal surat."
+        ],
+        theory: "<strong>Tempat dan tanggal surat</strong> menunjukkan di mana dan kapan surat tersebut ditulis oleh pengirim. Biasanya diletakkan di bagian pojok kanan atas surat pribadi."
+      },
+      {
+        id: "p_pg_5", number: 5, kisiNo: 5, type: "pg", chapter: "bab2",
+        indicator: "Disajikan contoh surat pribadi murid dapat mengetahui salam pembuka surat",
+        stimulus: `<div class="p-3 bg-indigo-50/70 border border-indigo-200 rounded-xl text-xs sm:text-sm leading-relaxed font-serif text-slate-800">
+          <div class="text-right font-sans text-xs text-slate-600 mb-2">Depok, 20 November 2026</div>
+          <div><strong>Salam manis untuk Kak Dika,</strong></div>
+          <p class="mt-1">Bagaimana kabar Kakak di Surabaya? Aku sangat merindukan Kakak.</p>
+          <div class="mt-3 text-right">Adikmu,<br><strong>Farhan</strong></div>
+        </div>`,
+        question: "Salam pembuka yang digunakan pada contoh surat pribadi di atas adalah ....",
+        options: [
+          "Depok, 20 November 2026",
+          "Adikmu, Farhan",
+          "Salam manis untuk Kak Dika",
+          "Bagaimana kabar Kakak?"
+        ],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Itu adalah tempat dan tanggal penulisan surat.",
+          "Salah. Itu adalah salam penutup dan nama pengirim.",
+          "Benar! 'Salam manis untuk Kak Dika' adalah ungkapan salam pembuka sebelum masuk ke isi surat.",
+          "Salah. Itu sudah termasuk kalimat isi surat."
+        ],
+        theory: "<strong>Salam pembuka</strong> adalah sapaan awal yang sopan dan akrab sebelum memulai isi surat pribadi, misalnya: <em>Halo sahabatku</em>, <em>Salam kangen</em>, atau <em>Assalamualaikum</em>."
+      },
+      {
+        id: "p_pg_6", number: 6, kisiNo: 6, type: "pg", chapter: "bab2",
+        indicator: "Disajikan contoh surat pribadi murid dapat mengetahui nama pengirim surat",
+        stimulus: `<div class="p-3 bg-indigo-50/70 border border-indigo-200 rounded-xl text-xs sm:text-sm leading-relaxed font-serif text-slate-800">
+          <div class="text-right font-sans text-xs text-slate-600 mb-2">Bekasi, 5 Desember 2026</div>
+          <div>Hai, Tono!</div>
+          <p class="mt-1">Terima kasih ya sudah meminjamkanku buku cerita kemarin. Bukunya seru sekali!</p>
+          <div class="mt-3 text-right">Temanmu,<br><strong>Gilang</strong></div>
+        </div>`,
+        question: "Siapakah nama pengirim surat pribadi tersebut?",
+        options: ["Tono", "Gilang", "Bekasi", "Buku cerita"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Tono adalah nama penerima surat yang disapa di awal.",
+          "Benar! Nama pengirim surat selalu berada di bagian paling bawah setelah salam penutup, yaitu Gilang.",
+          "Salah. Bekasi adalah nama kota tempat surat ditulis.",
+          "Salah. Buku cerita adalah benda yang dibahas dalam surat."
+        ],
+        theory: "<strong>Pengirim surat</strong> adalah orang yang menulis surat. Namanya dicantumkan di bagian bawah surat setelah salam penutup."
+      },
+      {
+        id: "p_pg_7", number: 7, kisiNo: 7, type: "pg", chapter: "bab2",
+        indicator: "Disajikan tabel murid dapat mengetahui penggunaan kata ajaib pada kalimat",
+        stimulus: `<div class="overflow-x-auto"><table class="w-full text-xs border-collapse border border-slate-300 rounded-lg overflow-hidden">
+          <thead class="bg-slate-100"><tr><th class="border border-slate-300 px-2.5 py-1.5 text-left">Situasi</th><th class="border border-slate-300 px-2.5 py-1.5 text-left">Kalimat yang Diucapkan</th></tr></thead>
+          <tbody>
+            <tr><td class="border border-slate-300 px-2.5 py-1.5">1. Tidak sengaja menyenggol teman</td><td class="border border-slate-300 px-2.5 py-1.5">"<strong>Maaf</strong>, aku tidak sengaja."</td></tr>
+            <tr><td class="border border-slate-300 px-2.5 py-1.5">2. Meminta bantuan ibu</td><td class="border border-slate-300 px-2.5 py-1.5">"Bu, <strong>...</strong> ambilkan buku itu."</td></tr>
+          </tbody>
+        </table></div>`,
+        question: "Kata ajaib yang tepat untuk melengkapi kalimat pada nomor 2 di tabel tersebut adalah ....",
+        options: ["maaf", "permisi", "tolong", "terima kasih"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. 'Maaf' digunakan saat melakukan kesalahan.",
+          "Salah. 'Permisi' digunakan saat ingin lewat atau menyela pembicaraan.",
+          "Benar! Ketika meminta bantuan kepada orang lain, kita harus mengucapkan kata ajaib 'tolong'.",
+          "Salah. 'Terima kasih' diucapkan setelah dibantu atau diberi sesuatu."
+        ],
+        theory: "Empat <strong>kata ajaib</strong> (kata santun) dalam berbahasa sehari-hari adalah: <strong>tolong</strong> (meminta bantuan), <strong>maaf</strong> (mengakui kesalahan), <strong>terima kasih</strong> (setelah dibantu), dan <strong>permisi</strong> (meminta izin lewat/menyela)."
+      },
+      {
+        id: "p_pg_8", number: 8, kisiNo: 8, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat mengetahui tempat pesawat mendarat dan lepas landas",
+        stimulus: "",
+        question: "Tempat pesawat terbang mendarat dan lepas landas adalah ....",
+        options: ["stasiun", "terminal", "pelabuhan", "bandara"],
+        correctIndex: 3,
+        optionAnalysis: [
+          "Salah. Stasiun adalah tempat pemberhentian kereta api.",
+          "Salah. Terminal adalah tempat pemberhentian bus.",
+          "Salah. Pelabuhan adalah tempat kapal laut bersandar.",
+          "Benar! Bandara (bandar udara) adalah tempat pesawat terbang mendarat dan lepas landas."
+        ],
+        theory: "<strong>Bandara</strong> (singkatan dari Bandar Udara) adalah fasilitas umum tempat pesawat terbang lepas landas, mendarat, serta menaikkan dan menurunkan penumpang."
+      },
+      {
+        id: "p_pg_9", number: 9, kisiNo: 9, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat mengetahui arti kosakata berlalu-lalang",
+        stimulus: `<div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs sm:text-sm text-slate-800"><em>"Di pagi hari, banyak kendaraan <strong>berlalu-lalang</strong> di jalan raya depan sekolah."</em></div>`,
+        question: "Arti kata <strong>berlalu-lalang</strong> pada kalimat tersebut adalah ....",
+        options: [
+          "berhenti dan parkir berjajar",
+          "berjalan ke sana kemari atau hilir mudik",
+          "rusak di tengah jalan",
+          "berjalan sangat pelan sekali"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Parkir berjajar berarti diam, bukan bergerak.",
+          "Benar! Berlalu-lalang berarti berjalan atau berkendara ke sana kemari (hilir mudik) secara terus-menerus.",
+          "Salah. Kendaraan mogok baru disebut rusak di jalan.",
+          "Salah. Berlalu-lalang tidak berarti lambat, melainkan ramai bergerak bolak-balik."
+        ],
+        theory: "Menurut KBBI, <strong>berlalu-lalang</strong> artinya berjalan (lewat) berkali-kali ke sana kemari atau hilir mudik."
+      },
+      {
+        id: "p_pg_10", number: 10, kisiNo: 10, type: "pg", chapter: "bab4",
+        indicator: "Disajikan puisi murid dapat mengetahui persamaan kata “menyisihkan”",
+        stimulus: `<div class="p-3 bg-rose-50/70 border border-rose-200 rounded-xl text-xs sm:text-sm italic text-slate-800 leading-relaxed">
+          Setiap pagi kubuka celengan ayamku<br>
+          Aku rajin <strong>menyisihkan</strong> uang jajanku<br>
+          Untuk membeli buku cerita baru<br>
+          Agar ilmuku bertambah selalu
+        </div>`,
+        question: "Persamaan kata (sinonim) dari kata <strong>menyisihkan</strong> pada puisi di atas adalah ....",
+        options: ["menghabiskan", "membuang", "menabung atau menyimpan", "meminjamkan"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Menghabiskan adalah lawan kata (antonim) dari menyisihkan.",
+          "Salah. Membuang tidak sesuai dengan konteks celengan.",
+          "Benar! Menyisihkan uang jajan berarti menyimpan atau menyisakan sebagian uang untuk ditabung.",
+          "Salah. Meminjamkan berarti memberi sementara kepada orang lain."
+        ],
+        theory: "<strong>Sinonim</strong> adalah persamaan makna kata. Kata <em>menyisihkan</em> dalam konteks uang berarti memisahkan sebagian untuk <strong>disimpan/ditabung</strong>."
+      },
+      {
+        id: "p_pg_11", number: 11, kisiNo: 11, type: "pg", chapter: "bab4",
+        indicator: "Disajikan puisi murid dapat mengetahui isi puisi",
+        stimulus: `<div class="p-3 bg-rose-50/70 border border-rose-200 rounded-xl text-xs sm:text-sm italic text-slate-800 leading-relaxed">
+          Pagi cerah burung berkicau<br>
+          Petani melangkah ke sawah hijau<br>
+          Menanam padi dengan tekun<br>
+          Berharap panen datang beruntun
+        </div>`,
+        question: "Isi dari penggalan puisi di atas menceritakan tentang ....",
+        options: [
+          "nelayan yang mencari ikan di laut",
+          "petani yang rajin menanam padi di sawah",
+          "anak-anak yang bermain layang-layang",
+          "pedagang yang berjualan di pasar"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Puisi tidak menyebut laut atau nelayan.",
+          "Benar! Baris kedua dan ketiga jelas menceritakan petani yang pergi ke sawah hijau untuk menanam padi dengan tekun.",
+          "Salah. Tidak ada permainan anak di dalam puisi.",
+          "Salah. Tidak ada suasana pasar di dalam puisi."
+        ],
+        theory: "Untuk mengetahui <strong>isi puisi</strong>, bacalah setiap baris dengan saksama, pahami kata kuncinya (misalnya: <em>petani, sawah, menanam padi</em>), lalu simpulkan gagasan utamanya."
+      },
+      {
+        id: "p_pg_12", number: 12, kisiNo: 12, type: "pg", chapter: "bab4",
+        indicator: "Disajikan puisi murid dapat mengetahui majas hiperbol pada puisi",
+        stimulus: `<div class="p-3 bg-rose-50/70 border border-rose-200 rounded-xl text-xs sm:text-sm italic text-slate-800 leading-relaxed">
+          (1) Mentari pagi bersinar hangat<br>
+          (2) Suaranya menggelegar membelah angkasa<br>
+          (3) Burung-burung terbang di langit biru<br>
+          (4) Daun bergoyang ditiup angin sepoi
+        </div>`,
+        question: "Baris puisi yang mengandung <strong>majas hiperbol</strong> (melebih-lebihkan) ditunjukkan oleh nomor ....",
+        options: ["(1)", "(2)", "(3)", "(4)"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. 'Mentari pagi bersinar hangat' adalah kalimat biasa yang wajar.",
+          "Benar! 'Suaranya menggelegar membelah angkasa' melebih-lebihkan suara seolah-olah bisa membelah langit.",
+          "Salah. Burung terbang di langit biru adalah kenyataan biasa.",
+          "Salah. Daun bergoyang ditiup angin adalah hal wajar."
+        ],
+        theory: "<strong>Majas hiperbol</strong> adalah gaya bahasa yang melebih-lebihkan suatu kenyataan agar terasa lebih dramatis atau kuat, contohnya: <em>suaranya membelah angkasa</em>, <em>air matanya membanjiri ruangan</em>."
+      },
+      {
+        id: "p_pg_13", number: 13, kisiNo: 13, type: "pg", chapter: "bab1",
+        indicator: "Disajikan teks bacaan murid dapat mengetahui isi bacaan",
+        stimulus: `<div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800">Setiap hari Minggu pagi, warga Kampung Melati bekerja bakti membersihkan selokan dan memotong rumput liar. Semua warga membawa peralatan masing-masing seperti sapu, cangkul, dan pengki agar lingkungan tetap bersih dan bebas nyamuk.</div>`,
+        question: "Apa isi utama dari bacaan di atas?",
+        options: [
+          "Warga Kampung Melati mengadakan lomba lari pagi.",
+          "Warga Kampung Melati bekerja bakti membersihkan lingkungan setiap Minggu pagi.",
+          "Warga Kampung Melati membeli peralatan kebersihan di toko.",
+          "Warga Kampung Melati menanam bunga di halaman sekolah."
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Tidak ada kegiatan lomba lari.",
+          "Benar! Bacaan menjelaskan kegiatan kerja bakti warga Kampung Melati membersihkan selokan dan rumput setiap Minggu pagi.",
+          "Salah. Warga sudah membawa peralatan masing-masing.",
+          "Salah. Kegiatan dilakukan di Kampung Melati, bukan menanam bunga di sekolah."
+        ],
+        theory: "<strong>Isi bacaan</strong> adalah informasi pokok yang disampaikan oleh seluruh kalimat dalam paragraf tersebut."
+      },
+      {
+        id: "p_pg_14", number: 14, kisiNo: 14, type: "pg", chapter: "bab1",
+        indicator: "Disajikan teks bacaan murid dapat mengetahui sifat tokoh",
+        stimulus: `<div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800">Saat melihat nenek kesulitan membawa belanjaan yang berat, Lani segera berlari menghampiri. Lani menawarkan diri untuk membawakan tas belanjaan nenek sampai ke depan pintu rumah dengan tersenyum ramah.</div>`,
+        question: "Sifat tokoh Lani berdasarkan bacaan di atas adalah ....",
+        options: [
+          "sombong dan pemalas",
+          "penolong dan ramah",
+          "penakut dan pemalu",
+          "ceroboh dan terburu-buru"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Lani justru mau membantu orang lain dengan senang hati.",
+          "Benar! Lani sigap membantu nenek membawa belanjaan (penolong) dan tersenyum (ramah).",
+          "Salah. Lani berani menyapa dan membantu nenek.",
+          "Salah. Tindakan Lani dilakukan dengan penuh perhatian, bukan ceroboh."
+        ],
+        theory: "<strong>Sifat tokoh</strong> (watak) dapat diketahui dari perkataan, tindakan, dan sikap tokoh terhadap orang lain dalam cerita."
+      },
+      {
+        id: "p_pg_15", number: 15, kisiNo: 15, type: "pg", chapter: "bab1",
+        indicator: "Disajikan teks bacaan murid dapat mengetahui nama tokoh",
+        stimulus: `<div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800">Di perpustakaan sekolah, Edo menemukan sebuah pensil warna yang terjatuh di bawah meja. Edo lalu menyerahkan pensil warna tersebut kepada Ibu Guru Sinta agar dikembalikan kepada pemiliknya.</div>`,
+        question: "Siapa nama tokoh yang menemukan pensil warna di perpustakaan?",
+        options: ["Ibu Guru Sinta", "Pemilik pensil", "Edo", "Penjaga sekolah"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Ibu Guru Sinta adalah orang yang menerima penyerahan pensil dari Edo.",
+          "Salah. Pemilik pensil tidak disebutkan namanya.",
+          "Benar! Edo adalah tokoh yang menemukan dan menyerahkan pensil warna tersebut.",
+          "Salah. Penjaga sekolah tidak disebutkan dalam teks."
+        ],
+        theory: "Bacalah pertanyaan dengan teliti untuk mengetahui peran tokoh yang ditanyakan (siapa yang menemukan, bukan siapa yang menerima)."
+      },
+
+      // --- ISIAN 1-10 (Kisi-kisi No 16-25) ---
+      {
+        id: "p_is_1", number: 16, kisiNo: 16, type: "isian", chapter: "bab4",
+        indicator: "Disajikan penggalan puisi murid dapat mengetahui tugas polisi",
+        stimulus: `<div class="p-3 bg-rose-50/70 border border-rose-200 rounded-xl text-xs sm:text-sm italic text-slate-800 leading-relaxed">
+          Berdiri tegap di simpang jalan<br>
+          Mengatur kendaraan tanpa keluhan<br>
+          Menjaga ketertiban dan keamanan<br>
+          Agar semua selamat sampai tujuan
+        </div>`,
+        question: "Berdasarkan penggalan puisi di atas, salah satu tugas polisi di jalan raya adalah .... kendaraan (atau menjaga ketertiban).",
+        acceptableAnswers: ["mengatur", "mengatur kendaraan", "mengatur lalu lintas", "menjaga ketertiban", "menjaga keamanan"],
+        modelAnswer: "mengatur kendaraan / mengatur lalu lintas",
+        theory: "Dalam puisi tersebut tersurat tugas polisi lalu lintas, yaitu <strong>mengatur kendaraan</strong> serta menjaga ketertiban dan keamanan di jalan."
+      },
+      {
+        id: "p_is_2", number: 17, kisiNo: 17, type: "isian", chapter: "bab3",
+        indicator: "Disajikan gambar murid dapat mengetahui nama fasilitas umum",
+        stimulus: SVGS.halte,
+        question: "Perhatikan gambar di atas! Nama fasilitas umum tempat penumpang menunggu dan naik bus adalah ....",
+        acceptableAnswers: ["halte", "halte bus"],
+        modelAnswer: "halte",
+        theory: "<strong>Halte</strong> adalah fasilitas umum di pinggir jalan tempat pemberhentian bus kota atau angkutan umum untuk menaikkan dan menurunkan penumpang."
+      },
+      {
+        id: "p_is_3", number: 18, kisiNo: 18, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat mengetahui nama tempat menjual tiket",
+        stimulus: "",
+        question: "Tempat khusus untuk membeli atau menjual tiket di stasiun, terminal, atau bioskop disebut ....",
+        acceptableAnswers: ["loket", "loket tiket", "kounter tiket"],
+        modelAnswer: "loket",
+        theory: "<strong>Loket</strong> adalah jendela atau ruangan kecil tempat melayani pembelian tiket/karcis maupun pembayaran di fasilitas umum."
+      },
+      {
+        id: "p_is_4", number: 19, kisiNo: 19, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat mengetahui jenis kalimat aktif",
+        stimulus: `<div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs sm:text-sm text-slate-800">Kalimat aktif dibagi menjadi dua jenis, yaitu kalimat aktif yang memerlukan objek (<strong>transitif</strong>) dan kalimat aktif yang tidak memerlukan objek (<strong>...</strong>).</div>`,
+        question: "Jenis kalimat aktif yang tidak memerlukan objek disebut kalimat aktif ....",
+        acceptableAnswers: ["intransitif", "kalimat aktif intransitif"],
+        modelAnswer: "intransitif",
+        theory: "Ada dua jenis kalimat aktif: <strong>kalimat aktif transitif</strong> (memerlukan objek, contoh: <em>Adik membaca buku</em>) dan <strong>kalimat aktif intransitif</strong> (tidak memerlukan objek, contoh: <em>Adik tertidur</em>)."
+      },
+      {
+        id: "p_is_5", number: 20, kisiNo: 20, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat mengetahui nama pekerjaan yang merancang gedung-gedung",
+        stimulus: "",
+        question: "Nama pekerjaan atau profesi orang yang ahli merancang bangunan dan gedung-gedung adalah ....",
+        acceptableAnswers: ["arsitek"],
+        modelAnswer: "arsitek",
+        theory: "<strong>Arsitek</strong> adalah orang yang pekerjaannya merancang bentuk, tata ruang, dan desain bangunan atau gedung-gedung."
+      },
+      {
+        id: "p_is_6", number: 21, kisiNo: 21, type: "isian", chapter: "bab4",
+        indicator: "Murid dapat mengetahui kalimat yang termasuk majas hiperbol",
+        stimulus: `<div class="p-3 bg-rose-50/70 border border-rose-200 rounded-xl text-xs sm:text-sm text-slate-800">
+          Perhatikan dua kalimat berikut:<br>
+          A. Ayah minum secangkir teh hangat.<br>
+          B. Tangisannya menggetarkan seluruh isi bumi.
+        </div>`,
+        question: "Kalimat yang termasuk majas hiperbol ditunjukkan oleh huruf ....",
+        acceptableAnswers: ["b", "kalimat b"],
+        modelAnswer: "B",
+        theory: "Kalimat B (<em>Tangisannya menggetarkan seluruh isi bumi</em>) melebih-lebihkan kenyataan sehingga termasuk <strong>majas hiperbol</strong>."
+      },
+      {
+        id: "p_is_7", number: 22, kisiNo: 22, type: "isian", chapter: "bab4",
+        indicator: "Murid dapat mengetahui pengertian majas hiperbol",
+        stimulus: "",
+        question: "Majas hiperbol adalah gaya bahasa yang bersifat .... kenyataan.",
+        acceptableAnswers: ["melebih-lebihkan", "melebihkan", "berlebihan"],
+        modelAnswer: "melebih-lebihkan",
+        theory: "<strong>Majas hiperbol</strong> adalah gaya bahasa yang mengungkapkan sesuatu secara <strong>melebih-lebihkan</strong> dari keadaan sebenarnya."
+      },
+      {
+        id: "p_is_8", number: 23, kisiNo: 23, type: "isian", chapter: "bab2",
+        indicator: "Murid dapat mengetahui kata sapaan yang sopan digunakan untuk menyapa teman sebaya di dalam surat",
+        stimulus: "",
+        question: "Tuliskan satu kata sapaan yang sopan dan akrab untuk menyapa teman sebaya di dalam surat pribadi (contoh: Halo ..., atau Hai ...): ....",
+        acceptableAnswers: ["halo", "hai", "sahabatku", "temanku", "salam hangat", "halo sahabatku", "hai temanku"],
+        modelAnswer: "Halo / Hai / Sahabatku",
+        theory: "Saat menulis surat kepada teman sebaya, kita boleh memakai sapaan yang akrab namun tetap sopan, seperti <strong>Halo</strong>, <strong>Hai</strong>, atau <strong>Sahabatku</strong>."
+      },
+      {
+        id: "p_is_9", number: 24, kisiNo: 24, type: "isian", chapter: "bab2",
+        indicator: "Murid dapat mengetahui kata ajaib yang diucapkan ketika kita ingin lewat di depan orang yang sedang duduk",
+        stimulus: "",
+        question: "Kata ajaib yang harus kita ucapkan ketika ingin berjalan lewat di depan orang yang sedang duduk adalah ....",
+        acceptableAnswers: ["permisi", "punten"],
+        modelAnswer: "permisi",
+        theory: "Mengucapkan <strong>permisi</strong> sambil sedikit membungkukkan badan adalah tanda sopan santun saat melewati orang yang sedang duduk."
+      },
+      {
+        id: "p_is_10", number: 25, kisiNo: 25, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat mengetahui pengertian poster",
+        stimulus: "",
+        question: "Media informasi berupa gambar dan tulisan singkat yang ditempel di tempat umum untuk mengajak atau memberi tahu pembaca disebut ....",
+        acceptableAnswers: ["poster"],
+        modelAnswer: "poster",
+        theory: "<strong>Poster</strong> adalah karya seni atau media informasi berisi gambar dan kalimat ajakan/informasi singkat yang dipasang di tempat umum agar mudah dibaca banyak orang."
+      },
+
+      // --- ESAI 1-5 (Kisi-kisi No 26-30) ---
+      {
+        id: "p_es_1", number: 26, kisiNo: 26, type: "esai", chapter: "bab4",
+        indicator: "Disajikan gambar murid dapat menuliskan satu bait puisi",
+        stimulus: SVGS.pemandangan,
+        question: "Perhatikan gambar pemandangan alam di atas! Tuliskan <strong>satu bait puisi</strong> (minimal 4 baris) yang menggambarkan keindahan alam pada gambar tersebut!",
+        modelAnswer: "Gunung menjulang tinggi perkasa\nMentari pagi bersinar ceria\nSungai mengalir jernih dan tenang\nMembuat hatiku merasa senang",
+        keyConcepts: [
+          "Ditulis dalam bentuk bait puisi (terdiri atas 3–4 baris atau lebih)",
+          "Isi puisi sesuai dengan objek pada gambar (gunung, matahari, sungai, pohon, atau bunga)",
+          "Menggunakan pilihan kata yang indah atau puitis"
+        ],
+        theory: "<strong>Satu bait puisi</strong> umumnya terdiri dari 4 baris yang saling berkaitan. Gunakan kata-kata indah untuk melukiskan apa yang tampak pada gambar (gunung, sungai, matahari, pepohonan)."
+      },
+      {
+        id: "p_es_2", number: 27, kisiNo: 27, type: "esai", chapter: "bab2",
+        indicator: "Murid dapat menuliskan tiga kata ajaib dan penggunaannya",
+        stimulus: "",
+        question: "Tuliskan <strong>tiga kata ajaib</strong> beserta contoh penggunaannya dalam kalimat sehari-hari!",
+        modelAnswer: "1. Tolong: 'Tolong ambilkan pensil di atas meja, ya.'\n2. Maaf: 'Maaf, aku tidak sengaja menjatuhkan bukumu.'\n3. Terima kasih: 'Terima kasih sudah membantuku membawa tas ini.'",
+        keyConcepts: [
+          "Menyebutkan 3 kata ajaib dengan benar (dari pilihan: tolong, maaf, terima kasih, permisi)",
+          "Menuliskan contoh penggunaan/kalimat untuk kata ajaib pertama dengan tepat",
+          "Menuliskan contoh penggunaan/kalimat untuk kata ajaib kedua dan ketiga dengan tepat"
+        ],
+        theory: "<strong>Kata ajaib</strong> adalah ungkapan santun yang membuat komunikasi terasa menghargai orang lain: <em>Tolong</em> (minta bantuan), <em>Maaf</em> (berbuat salah), <em>Terima kasih</em> (diberi sesuatu/dibantu), dan <em>Permisi</em> (minta izin lewat)."
+      },
+      {
+        id: "p_es_3", number: 28, kisiNo: 28, type: "esai", chapter: "bab4",
+        indicator: "Disajikan teks bacaan murid dapat menuliskan ide pokok pada paragraf",
+        stimulus: `<div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800"><strong>Bacalah paragraf berikut!</strong><br>Membaca buku setiap hari memiliki banyak manfaat bagi siswa. Dengan membaca, kosakata kita akan bertambah banyak. Selain itu, membaca juga melatih daya ingat dan membuat kita mengetahui berbagai ilmu baru dari seluruh dunia.</div>`,
+        question: "Tuliskan <strong>ide pokok</strong> dari paragraf di atas!",
+        modelAnswer: "Manfaat membaca buku setiap hari bagi siswa.",
+        keyConcepts: [
+          "Menyebutkan topik utama tentang membaca buku setiap hari",
+          "Menyebutkan inti gagasan yaitu manfaat / kegunaan membaca buku bagi siswa",
+          "Disampaikan secara ringkas sebagai inti paragraf (tidak menyalin seluruh paragraf)"
+        ],
+        theory: "<strong>Ide pokok</strong> adalah gagasan utama yang menjadi inti pembahasan dalam sebuah paragraf. Ide pokok biasanya terletak pada kalimat utama (awal atau akhir paragraf)."
+      },
+      {
+        id: "p_es_4", number: 29, kisiNo: 29, type: "esai", chapter: "bab3",
+        indicator: "Disajikan gambar murid dapat menuliskan satu kalimat yang sesuai dengan gambar poster",
+        stimulus: SVGS.posterSampah,
+        question: "Perhatikan gambar poster di atas! Tuliskan <strong>satu kalimat ajakan</strong> yang sesuai dengan isi gambar poster tersebut!",
+        modelAnswer: "Ayo, buanglah sampah pada tempatnya agar lingkungan sekolah kita tetap bersih dan sehat!",
+        keyConcepts: [
+          "Kalimat sesuai dengan tema poster (membuang sampah pada tempatnya / menjaga kebersihan)",
+          "Berupa kalimat ajakan atau imbauan yang jelas dan santun",
+          "Menggunakan ejaan dan tanda baca yang rapi"
+        ],
+        theory: "Kalimat pada <strong>poster</strong> harus singkat, jelas, mudah diingat, dan bersifat mengajak (sering diawali kata seperti <em>Ayo</em>, <em>Mari</em>, atau kata kerja larangan/imbauan seperti <em>Buanglah</em>, <em>Jagalah</em>)."
+      },
+      {
+        id: "p_es_5", number: 30, kisiNo: 30, type: "esai", chapter: "bab3",
+        indicator: "Disajikan kalimat aktif murid dapat mengubah kalimat aktif menjadi kalimat pasif",
+        stimulus: `<div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs sm:text-sm text-slate-800">Kalimat Aktif: <strong>"Ibu menyiram bunga di taman."</strong></div>`,
+        question: "Ubahlah kalimat aktif di atas menjadi <strong>kalimat pasif</strong> yang benar!",
+        modelAnswer: "Bunga disiram oleh Ibu di taman.",
+        keyConcepts: [
+          "Objek ('bunga') dipindahkan menjadi subjek di awal kalimat",
+          "Predikat kata kerja aktif ('menyiram') diubah menjadi kata kerja pasif berawalan di- ('disiram')",
+          "Subjek awal ('Ibu') menjadi pelaku setelah predikat ('oleh Ibu' atau 'Ibu') dan keterangan tempat ('di taman') tetap sesuai"
+        ],
+        theory: "Cara mengubah <strong>kalimat aktif</strong> menjadi <strong>kalimat pasif</strong>: tukar posisi Objek menjadi Subjek di depan, lalu ubah awalan kata kerja dari <strong>me-</strong> menjadi <strong>di-</strong> (contoh: <em>Ibu menyiram bunga</em> → <em>Bunga disiram Ibu</em>)."
+      }
+    ];
+
+    // =========================================================================
+    // 3. EXAM SIMULATION QUESTIONS (30 Fresh Variations, Same 30 Indicators)
+    // =========================================================================
+    const EXAM_QUESTIONS = [
+      {
+        id: "e_pg_1", number: 1, kisiNo: 1, type: "pg", chapter: "bab1",
+        indicator: "Disajikan teks bacaan murid dapat mengetahui arti kosakata kebaya",
+        stimulus: `<div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800">Saat menghadiri acara pernikahan adat, Bibi Rina terlihat anggun mengenakan <strong>kebaya</strong> berwarna putih gading dengan hiasan brokat yang halus.</div>`,
+        question: "Makna kata <strong>kebaya</strong> dalam kalimat tersebut adalah ....",
+        options: [
+          "pakaian adat pria berbentuk jas tertutup",
+          "baju tradisional wanita Indonesia yang dipadukan dengan kain panjang",
+          "kain penutup kepala untuk upacara adat",
+          "ikat pinggang berbahan logam perak"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Jas tertutup pria disebut beskap.",
+          "Benar! Kebaya adalah baju tradisional wanita Indonesia yang dipadukan dengan kain panjang/jarik.",
+          "Salah. Penutup kepala bukan kebaya.",
+          "Salah. Ikat pinggang logam disebut pending."
+        ],
+        theory: "<strong>Kebaya</strong> adalah pakaian atasan tradisional wanita Indonesia yang biasa dipadukan dengan kain batik atau jarik."
+      },
+      {
+        id: "e_pg_2", number: 2, kisiNo: 2, type: "pg", chapter: "bab1",
+        indicator: "Disajikan gambar murid dapat mengetahui setagen",
+        stimulus: SVGS.setagenExam,
+        question: "Fungsi utama dari kain panjang bernama <strong>setagen</strong> seperti pada gambar adalah ....",
+        options: [
+          "penutup kepala agar tidak kepanasan",
+          "kain pengikat perut/pinggang agar jarik tidak melorot",
+          "alas kaki saat berjalan di halaman",
+          "sapu tangan saat menghadiri pesta"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Penutup kepala adalah caping atau udeng.",
+          "Benar! Setagen dililitkan di pinggang/perut untuk mengencangkan kain jarik.",
+          "Salah. Alas kaki tradisional misalnya selop.",
+          "Salah. Setagen berukuran panjang dan dililitkan di pinggang."
+        ],
+        theory: "<strong>Setagen</strong> berfungsi sebagai pengikat pinggang/perut untuk mengencangkan pemakaian kain jarik."
+      },
+      {
+        id: "e_pg_3", number: 3, kisiNo: 3, type: "pg", chapter: "bab1",
+        indicator: "Disajikan teks bacaan murid dapat mengetahui nama tokoh pada teks bacaan",
+        stimulus: `<div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800">Sore itu, Dika mengajak adiknya, Sinta, memberi makan kelinci di halaman belakang. Sinta sangat senang melihat kelinci melompat-lompat.</div>`,
+        question: "Siapa nama adik yang diajak Dika memberi makan kelinci?",
+        options: ["Rani", "Dika", "Sinta", "Kelinci"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Rani tidak ada dalam cerita.",
+          "Salah. Dika adalah kakaknya.",
+          "Benar! Tertulis jelas 'Dika mengajak adiknya, Sinta'.",
+          "Salah. Kelinci adalah hewan peliharaan, bukan adik."
+        ],
+        theory: "Perhatikan hubungan antar tokoh dalam kalimat agar tepat menentukan nama tokoh yang ditanyakan."
+      },
+      {
+        id: "e_pg_4", number: 4, kisiNo: 4, type: "pg", chapter: "bab2",
+        indicator: "Disajikan contoh surat pribadi murid dapat mengetahui tempat dan tanggal pada surat",
+        stimulus: `<div class="p-3 bg-indigo-50/70 border border-indigo-200 rounded-xl text-xs sm:text-sm leading-relaxed font-serif text-slate-800">
+          <div class="text-right font-sans text-xs text-slate-600 mb-2">Yogyakarta, 12 September 2026</div>
+          <div>Salam rindu untuk Nenek di Solo,</div>
+          <p class="mt-1">Semoga Nenek selalu diberi kesehatan. Bulan depan aku akan libur sekolah.</p>
+          <div class="mt-3 text-right">Cucumu,<br><strong>Bagas</strong></div>
+        </div>`,
+        question: "Tempat dan tanggal penulisan surat tersebut adalah ....",
+        options: [
+          "Solo, 12 September 2026",
+          "Yogyakarta, 12 September 2026",
+          "Yogyakarta, bulan depan",
+          "Solo, akhir tahun"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Solo adalah tempat tinggal Nenek (penerima).",
+          "Benar! Bagian pojok kanan atas menunjukkan 'Yogyakarta, 12 September 2026'.",
+          "Salah. 'Bulan depan' adalah rencana libur, bukan tanggal surat.",
+          "Salah. Tidak sesuai dengan isi surat."
+        ],
+        theory: "<strong>Tempat dan tanggal surat</strong> berada di bagian atas surat dan menunjukkan lokasi serta waktu surat ditulis."
+      },
+      {
+        id: "e_pg_5", number: 5, kisiNo: 5, type: "pg", chapter: "bab2",
+        indicator: "Disajikan contoh surat pribadi murid dapat mengetahui salam pembuka surat",
+        stimulus: `<div class="p-3 bg-indigo-50/70 border border-indigo-200 rounded-xl text-xs sm:text-sm leading-relaxed font-serif text-slate-800">
+          <div class="text-right font-sans text-xs text-slate-600 mb-2">Semarang, 3 November 2026</div>
+          <div><strong>Halo sahabatku, Putra!</strong></div>
+          <p class="mt-1">Selamat ulang tahun ya! Semoga panjang umur dan makin rajin belajar.</p>
+          <div class="mt-3 text-right">Sahabatmu,<br><strong>Rizky</strong></div>
+        </div>`,
+        question: "Bagian yang merupakan salam pembuka pada surat di atas adalah ....",
+        options: [
+          "Semarang, 3 November 2026",
+          "Halo sahabatku, Putra!",
+          "Selamat ulang tahun ya!",
+          "Sahabatmu, Rizky"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Itu tempat dan tanggal surat.",
+          "Benar! 'Halo sahabatku, Putra!' adalah salam pembuka surat pribadi.",
+          "Salah. Itu sudah masuk ke kalimat isi ucapan selamat.",
+          "Salah. Itu salam penutup dan nama pengirim."
+        ],
+        theory: "<strong>Salam pembuka</strong> mengawali surat dengan sapaan yang ramah kepada penerima surat."
+      },
+      {
+        id: "e_pg_6", number: 6, kisiNo: 6, type: "pg", chapter: "bab2",
+        indicator: "Disajikan contoh surat pribadi murid dapat mengetahui nama pengirim surat",
+        stimulus: `<div class="p-3 bg-indigo-50/70 border border-indigo-200 rounded-xl text-xs sm:text-sm leading-relaxed font-serif text-slate-800">
+          <div class="text-right font-sans text-xs text-slate-600 mb-2">Malang, 18 Oktober 2026</div>
+          <div>Hai, Maya!</div>
+          <p class="mt-1">Kapan kamu main ke rumahku lagi? Aku punya kucing lucu baru.</p>
+          <div class="mt-3 text-right">Salam hangat,<br><strong>Citra</strong></div>
+        </div>`,
+        question: "Nama pengirim surat di atas adalah ....",
+        options: ["Maya", "Malang", "Citra", "Kucing"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Maya adalah penerima surat.",
+          "Salah. Malang adalah kota asal surat.",
+          "Benar! Citra tertulis di bagian paling bawah sebagai pengirim surat.",
+          "Salah. Kucing adalah hewan yang diceritakan."
+        ],
+        theory: "Nama <strong>pengirim surat</strong> diletakkan di bagian akhir surat setelah salam penutup."
+      },
+      {
+        id: "e_pg_7", number: 7, kisiNo: 7, type: "pg", chapter: "bab2",
+        indicator: "Disajikan tabel murid dapat mengetahui penggunaan kata ajaib pada kalimat",
+        stimulus: `<div class="overflow-x-auto"><table class="w-full text-xs border-collapse border border-slate-300">
+          <thead class="bg-slate-100"><tr><th class="border border-slate-300 px-2.5 py-1.5 text-left">Situasi</th><th class="border border-slate-300 px-2.5 py-1.5 text-left">Kalimat</th></tr></thead>
+          <tbody>
+            <tr><td class="border border-slate-300 px-2.5 py-1.5">Diberi hadiah oleh paman</td><td class="border border-slate-300 px-2.5 py-1.5">"<strong>...</strong> Paman atas hadiah sepedanya."</td></tr>
+          </tbody>
+        </table></div>`,
+        question: "Kata ajaib yang tepat untuk melengkapi kalimat pada tabel di atas adalah ....",
+        options: ["Tolong", "Permisi", "Terima kasih", "Maaf"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. 'Tolong' untuk meminta bantuan.",
+          "Salah. 'Permisi' untuk meminta izin lewat.",
+          "Benar! Saat menerima hadiah atau bantuan, kita mengucapkan 'Terima kasih'.",
+          "Salah. 'Maaf' untuk mengakui kesalahan."
+        ],
+        theory: "Ucapkan <strong>terima kasih</strong> dengan tulus setiap kali menerima bantuan, kebaikan, atau hadiah dari orang lain."
+      },
+      {
+        id: "e_pg_8", number: 8, kisiNo: 8, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat mengetahui tempat pesawat mendarat dan lepas landas",
+        stimulus: "",
+        question: "Jika keluarga Andi ingin bepergian jauh menggunakan pesawat terbang, mereka harus berangkat menuju ....",
+        options: ["pelabuhan laut", "terminal bus", "bandar udara", "stasiun kereta"],
+        correctIndex: 2,
+        optionAnalysis: [
+          "Salah. Pelabuhan untuk kapal laut.",
+          "Salah. Terminal untuk bus.",
+          "Benar! Bandar udara (bandara) adalah tempat pesawat lepas landas dan mendarat.",
+          "Salah. Stasiun untuk kereta api."
+        ],
+        theory: "<strong>Bandar udara (bandara)</strong> adalah fasilitas umum tempat pesawat terbang mendarat dan lepas landas."
+      },
+      {
+        id: "e_pg_9", number: 9, kisiNo: 9, type: "pg", chapter: "bab3",
+        indicator: "Murid dapat mengetahui arti kosakata berlalu-lalang",
+        stimulus: `<div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs sm:text-sm text-slate-800"><em>"Orang-orang tampak <strong>berlalu-lalang</strong> di dalam pusat perbelanjaan."</em></div>`,
+        question: "Kata <strong>berlalu-lalang</strong> memiliki arti ....",
+        options: [
+          "duduk beristirahat di kursi",
+          "berjalan hilir mudik ke sana kemari",
+          "berteriak memanggil penjual",
+          "berdiri antre dengan rapi"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Duduk berarti diam.",
+          "Benar! Berlalu-lalang berarti berjalan hilir mudik atau ke sana kemari.",
+          "Salah. Tidak berkaitan dengan berteriak.",
+          "Salah. Antre berarti berbaris menunggu giliran."
+        ],
+        theory: "<strong>Berlalu-lalang</strong> artinya berjalan ke sana kemari atau hilir mudik secara terus-menerus."
+      },
+      {
+        id: "e_pg_10", number: 10, kisiNo: 10, type: "pg", chapter: "bab4",
+        indicator: "Disajikan puisi murid dapat mengetahui persamaan kata “menyisihkan”",
+        stimulus: `<div class="p-3 bg-rose-50/70 border border-rose-200 rounded-xl text-xs sm:text-sm italic text-slate-800 leading-relaxed">
+          Walau uang sakuku tak seberapa<br>
+          Tetap aku rajin <strong>menyisihkan</strong> sebagiannya<br>
+          Kelak berguna di masa depan<br>
+          Membantu ayah dan ibu tersayang
+        </div>`,
+        question: "Persamaan kata <strong>menyisihkan</strong> pada puisi di atas adalah ....",
+        options: ["memboroskan", "menyimpan", "menghilangkan", "membelanjakan"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Memboroskan adalah kebalikannya.",
+          "Benar! Menyisihkan sebagian uang sakunya sama artinya dengan menyimpan atau menabung.",
+          "Salah. Menghilangkan bukan sinonim menyisihkan.",
+          "Salah. Membelanjakan berarti memakai uang untuk membeli sesuatu."
+        ],
+        theory: "Sinonim kata <strong>menyisihkan</strong> dalam konteks menabung adalah <strong>menyimpan</strong> atau menyisakan."
+      },
+      {
+        id: "e_pg_11", number: 11, kisiNo: 11, type: "pg", chapter: "bab4",
+        indicator: "Disajikan puisi murid dapat mengetahui isi puisi",
+        stimulus: `<div class="p-3 bg-rose-50/70 border border-rose-200 rounded-xl text-xs sm:text-sm italic text-slate-800 leading-relaxed">
+          ombak berkejaran di tepi pantai<br>
+          angin laut berhembus melambai-lambai<br>
+          pasir putih berkilau kena mentari<br>
+          sungguh indah ciptaan Ilahi
+        </div>`,
+        question: "Puisi di atas menceritakan tentang keindahan ....",
+        options: ["hutan belantara", "pantai dan laut", "puncak gunung", "taman kota"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Tidak ada hutan dalam puisi.",
+          "Benar! Kata kunci 'ombak', 'tepi pantai', 'angin laut', dan 'pasir putih' menggambarkan keindahan pantai.",
+          "Salah. Tidak ada gunung dalam puisi.",
+          "Salah. Taman kota tidak disebutkan."
+        ],
+        theory: "Perhatikan kata kunci dalam puisi untuk menemukan tema dan isi utamanya."
+      },
+      {
+        id: "e_pg_12", number: 12, kisiNo: 12, type: "pg", chapter: "bab4",
+        indicator: "Disajikan puisi murid dapat mengetahui majas hiperbol pada puisi",
+        stimulus: `<div class="p-3 bg-rose-50/70 border border-rose-200 rounded-xl text-xs sm:text-sm italic text-slate-800 leading-relaxed">
+          (1) Langit senja berwarna jingga<br>
+          (2) Kerinduan ini setinggi gunung menjulang<br>
+          (3) Adik tertawa riang gembira<br>
+          (4) Bunga mawar mekar di halaman
+        </div>`,
+        question: "Kalimat bermajas hiperbol terdapat pada baris nomor ....",
+        options: ["(1)", "(2)", "(3)", "(4)"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Warna langit senja jingga adalah kenyataan.",
+          "Benar! 'Kerinduan ini setinggi gunung menjulang' melebih-lebihkan perasaan rindu.",
+          "Salah. Adik tertawa adalah hal biasa.",
+          "Salah. Bunga mekar adalah kenyataan biasa."
+        ],
+        theory: "<strong>Majas hiperbol</strong> menggunakan ungkapan yang berlebihan untuk menekankan makna atau perasaan."
+      },
+      {
+        id: "e_pg_13", number: 13, kisiNo: 13, type: "pg", chapter: "bab1",
+        indicator: "Disajikan teks bacaan murid dapat mengetahui isi bacaan",
+        stimulus: `<div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800">Raka selalu bangun pukul lima pagi. Setelah merapikan tempat tidur, ia segera mandi dan sarapan bergizi sebelum berangkat ke sekolah bersama ayahnya.</div>`,
+        question: "Isi dari teks bacaan tersebut adalah ....",
+        options: [
+          "Raka sering terlambat bangun pagi.",
+          "Kebiasaan disiplin Raka setiap pagi sebelum berangkat sekolah.",
+          "Ayah Raka bekerja sebagai sopir bus.",
+          "Raka tidak suka sarapan sebelum sekolah."
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Raka justru bangun pukul lima pagi.",
+          "Benar! Bacaan menceritakan rutinitas disiplin Raka di pagi hari.",
+          "Salah. Pekerjaan ayah tidak disebutkan.",
+          "Salah. Raka selalu sarapan bergizi."
+        ],
+        theory: "Pahami rangkaian kalimat dalam paragraf untuk menyimpulkan isi bacaan secara tepat."
+      },
+      {
+        id: "e_pg_14", number: 14, kisiNo: 14, type: "pg", chapter: "bab1",
+        indicator: "Disajikan teks bacaan murid dapat mengetahui sifat tokoh",
+        stimulus: `<div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800">Meskipun jam istirahat telah usai dan teman-temannya mengajak jajan, Nina tetap duduk membaca buku catatan agar siap menghadapi ulangan harian nanti siang.</div>`,
+        question: "Sifat yang dimiliki Nina dalam cerita tersebut adalah ....",
+        options: [
+          "malas dan ceroboh",
+          "tekun dan rajin belajar",
+          "egois dan pelit",
+          "pemarah dan kasar"
+        ],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Nina sangat rajin belajar.",
+          "Benar! Sikap Nina yang memilih belajar menyiapkan ulangan menunjukkan sifat tekun dan rajin.",
+          "Salah. Tidak ada sikap pelit yang diceritakan.",
+          "Salah. Nina tidak marah kepada siapa pun."
+        ],
+        theory: "Sifat tokoh disimpulkan dari perilaku dan keputusan yang diambil tokoh dalam cerita."
+      },
+      {
+        id: "e_pg_15", number: 15, kisiNo: 15, type: "pg", chapter: "bab1",
+        indicator: "Disajikan teks bacaan murid dapat mengetahui nama tokoh",
+        stimulus: `<div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800">Pada perlombaan menggambar tingkat kecamatan, Tika berhasil meraih juara pertama. Lukisan pemandangan desa karya Tika dipuji oleh Pak Camat.</div>`,
+        question: "Siapa tokoh yang berhasil meraih juara pertama lomba menggambar?",
+        options: ["Pak Camat", "Tika", "Panitia", "Adik Tika"],
+        correctIndex: 1,
+        optionAnalysis: [
+          "Salah. Pak Camat adalah pejabat yang memuji lukisan.",
+          "Benar! Tika adalah tokoh yang meraih juara pertama.",
+          "Salah. Panitia tidak disebutkan.",
+          "Salah. Adik Tika tidak ada dalam teks."
+        ],
+        theory: "Carilah nama orang yang melakukan tindakan sesuai pertanyaan pada teks bacaan."
+      },
+
+      // --- ISIAN 1-10 (Variasi Ujian) ---
+      {
+        id: "e_is_1", number: 16, kisiNo: 16, type: "isian", chapter: "bab4",
+        indicator: "Disajikan penggalan puisi murid dapat mengetahui tugas polisi",
+        stimulus: `<div class="p-3 bg-rose-50/70 border border-rose-200 rounded-xl text-xs sm:text-sm italic text-slate-800 leading-relaxed">
+          Di tengah terik dan rintik hujan<br>
+          Peluit ditiup memberi aba-aba<br>
+          Mengurai macet di persimpangan<br>
+          Menolong warga menyeberang jalan
+        </div>`,
+        question: "Menurut puisi di atas, polisi meniup peluit untuk mengurai macet dan .... warga menyeberang jalan.",
+        acceptableAnswers: ["menolong", "membantu"],
+        modelAnswer: "menolong / membantu",
+        theory: "Puisi tersebut menggambarkan tugas polisi yang mengurai kemacetan dan <strong>menolong</strong> warga menyeberang dengan aman."
+      },
+      {
+        id: "e_is_2", number: 17, kisiNo: 17, type: "isian", chapter: "bab3",
+        indicator: "Disajikan gambar murid dapat mengetahui nama fasilitas umum",
+        stimulus: SVGS.stasiun,
+        question: "Perhatikan gambar di atas! Fasilitas umum tempat kereta api berhenti untuk menaikkan dan menurunkan penumpang disebut ....",
+        acceptableAnswers: ["stasiun", "stasiun kereta", "stasiun kereta api"],
+        modelAnswer: "stasiun",
+        theory: "<strong>Stasiun</strong> adalah tempat pemberhentian kereta api untuk melayani penumpang dan barang."
+      },
+      {
+        id: "e_is_3", number: 18, kisiNo: 18, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat mengetahui nama tempat menjual tiket",
+        stimulus: "",
+        question: "Sebelum masuk ke dalam peron kereta api, penumpang harus mengantre membeli karcis di ....",
+        acceptableAnswers: ["loket", "loket tiket", "loket karcis"],
+        modelAnswer: "loket",
+        theory: "<strong>Loket</strong> adalah tempat penjualan tiket atau karcis di tempat umum seperti stasiun, pelabuhan, dan bioskop."
+      },
+      {
+        id: "e_is_4", number: 19, kisiNo: 19, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat mengetahui jenis kalimat aktif",
+        stimulus: `<div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs sm:text-sm text-slate-800">Contoh: <em>"Adik menendang bola."</em> (memiliki objek: bola)</div>`,
+        question: "Kalimat aktif yang predikatnya memerlukan objek seperti contoh di atas disebut kalimat aktif ....",
+        acceptableAnswers: ["transitif", "kalimat aktif transitif"],
+        modelAnswer: "transitif",
+        theory: "<strong>Kalimat aktif transitif</strong> adalah kalimat aktif yang membutuhkan objek agar maknanya lengkap."
+      },
+      {
+        id: "e_is_5", number: 20, kisiNo: 20, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat mengetahui nama pekerjaan yang merancang gedung-gedung",
+        stimulus: "",
+        question: "Gedung pencakar langit yang megah dan aman dibuat berdasarkan gambar rancangan seorang ....",
+        acceptableAnswers: ["arsitek"],
+        modelAnswer: "arsitek",
+        theory: "Profesi yang bertugas merancang desain bangunan dan gedung-gedung adalah <strong>arsitek</strong>."
+      },
+      {
+        id: "e_is_6", number: 21, kisiNo: 21, type: "isian", chapter: "bab4",
+        indicator: "Murid dapat mengetahui kalimat yang termasuk majas hiperbol",
+        stimulus: `<div class="p-3 bg-rose-50/70 border border-rose-200 rounded-xl text-xs sm:text-sm text-slate-800">
+          A. Semangat juangnya menyala membakar langit.<br>
+          B. Adik sedang menyusun balok kayu.
+        </div>`,
+        question: "Kalimat yang menggunakan majas hiperbol adalah huruf ....",
+        acceptableAnswers: ["a", "kalimat a"],
+        modelAnswer: "A",
+        theory: "Frasa <em>membakar langit</em> pada kalimat A melebih-lebihkan semangat seseorang sehingga termasuk <strong>majas hiperbol</strong>."
+      },
+      {
+        id: "e_is_7", number: 22, kisiNo: 22, type: "isian", chapter: "bab4",
+        indicator: "Murid dapat mengetahui pengertian majas hiperbol",
+        stimulus: "",
+        question: "Gaya bahasa yang melukiskan sesuatu secara berlebihan atau tidak masuk akal disebut majas ....",
+        acceptableAnswers: ["hiperbol", "hiperbola"],
+        modelAnswer: "hiperbol",
+        theory: "<strong>Majas hiperbol</strong> adalah gaya bahasa yang melebih-lebihkan kenyataan."
+      },
+      {
+        id: "e_is_8", number: 23, kisiNo: 23, type: "isian", chapter: "bab2",
+        indicator: "Murid dapat mengetahui kata sapaan yang sopan digunakan untuk menyapa teman sebaya di dalam surat",
+        stimulus: "",
+        question: "Kata sapaan yang sopan dan akrab untuk menyapa teman sebayamu di awal surat, misalnya: '.... sahabatku, Rani!'",
+        acceptableAnswers: ["halo", "hai", "salam"],
+        modelAnswer: "Halo / Hai",
+        theory: "Gunakan kata sapaan yang ramah seperti <strong>Halo</strong> atau <strong>Hai</strong> saat menyapa teman sebaya dalam surat pribadi."
+      },
+      {
+        id: "e_is_9", number: 24, kisiNo: 24, type: "isian", chapter: "bab2",
+        indicator: "Murid dapat mengetahui kata ajaib yang diucapkan ketika kita ingin lewat di depan orang yang sedang duduk",
+        stimulus: "",
+        question: "Saat berjalan melewati ibu guru atau orang tua yang sedang duduk di depan kelas, kita mengucapkan ....",
+        acceptableAnswers: ["permisi", "punten"],
+        modelAnswer: "permisi",
+        theory: "Kata ajaib <strong>permisi</strong> menunjukkan rasa hormat dan sopan santun ketika melewati orang lain."
+      },
+      {
+        id: "e_is_10", number: 25, kisiNo: 25, type: "isian", chapter: "bab3",
+        indicator: "Murid dapat mengetahui pengertian poster",
+        stimulus: "",
+        question: "Kertas bergambar dan bertuliskan kalimat ajakan menarik yang ditempel di dinding sekolah atau tempat umum disebut ....",
+        acceptableAnswers: ["poster"],
+        modelAnswer: "poster",
+        theory: "<strong>Poster</strong> menggabungkan gambar menarik dan tulisan singkat untuk mengajak atau memberi informasi kepada masyarakat."
+      },
+
+      // --- ESAI 1-5 (Variasi Ujian) ---
+      {
+        id: "e_es_1", number: 26, kisiNo: 26, type: "esai", chapter: "bab4",
+        indicator: "Disajikan gambar murid dapat menuliskan satu bait puisi",
+        stimulus: SVGS.hujanPelangi,
+        question: "Perhatikan gambar pelangi setelah hujan di atas! Tuliskan <strong>satu bait puisi</strong> (minimal 4 baris) tentang keindahan pelangi tersebut!",
+        modelAnswer: "Hujan pun reda di sore hari\nPelangi muncul menghias langit tinggi\nMerah kuning hijau berseri-seri\nIndah dipandang menenangkan hati",
+        keyConcepts: [
+          "Ditulis dalam format bait puisi (3–4 baris atau lebih)",
+          "Isi puisi menggambarkan pelangi, langit, warna-warni, atau suasana cerah setelah hujan",
+          "Pilihan kata puitis dan indah"
+        ],
+        theory: "Amati warna dan suasana pada gambar, lalu rangkai menjadi 4 baris puisi yang padu dan indah."
+      },
+      {
+        id: "e_es_2", number: 27, kisiNo: 27, type: "esai", chapter: "bab2",
+        indicator: "Murid dapat menuliskan tiga kata ajaib dan penggunaannya",
+        stimulus: "",
+        question: "Sebutkan <strong>tiga kata ajaib</strong> dan buatlah masing-masing satu contoh kalimat penggunaannya!",
+        modelAnswer: "1. Permisi: 'Permisi Bu, saya izin lewat ke depan.'\n2. Tolong: 'Tolong bukakan pintu kelas, ya.'\n3. Maaf: 'Maaf, saya datang agak terlambat.'",
+        keyConcepts: [
+          "Menyebutkan 3 kata ajaib yang benar (tolong, maaf, terima kasih, permisi)",
+          "Memberikan contoh kalimat yang tepat untuk masing-masing kata ajaib",
+          "Konteks kalimat sesuai dengan situasi kesantunan kata tersebut"
+        ],
+        theory: "Pastikan setiap contoh kalimat sesuai fungsi kata ajaibnya: <em>tolong</em> (minta bantuan), <em>maaf</em> (kesalahan), <em>terima kasih</em> (syukur/dibantu), <em>permisi</em> (minta izin)."
+      },
+      {
+        id: "e_es_3", number: 28, kisiNo: 28, type: "esai", chapter: "bab4",
+        indicator: "Disajikan teks bacaan murid dapat menuliskan ide pokok pada paragraf",
+        stimulus: `<div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed text-slate-800"><strong>Bacalah paragraf berikut!</strong><br>Olahraga secara rutin sangat penting untuk menjaga kesehatan tubuh. Dengan berolahraga, jantung kita menjadi lebih kuat dan peredaran darah lancar. Tubuh pun tidak mudah terserang penyakit.</div>`,
+        question: "Tuliskan <strong>ide pokok</strong> dari paragraf di atas!",
+        modelAnswer: "Pentingnya olahraga secara rutin untuk menjaga kesehatan tubuh.",
+        keyConcepts: [
+          "Menyebutkan topik tentang olahraga secara rutin",
+          "Menyebutkan inti gagasan yaitu penting untuk kesehatan tubuh",
+          "Ditulis ringkas sebagai inti paragraf"
+        ],
+        theory: "<strong>Ide pokok</strong> berada di kalimat utama paragraf tersebut (kalimat pertama): olahraga rutin penting untuk kesehatan tubuh."
+      },
+      {
+        id: "e_es_4", number: 29, kisiNo: 29, type: "esai", chapter: "bab3",
+        indicator: "Disajikan gambar murid dapat menuliskan satu kalimat yang sesuai dengan gambar poster",
+        stimulus: SVGS.posterHematAir,
+        question: "Perhatikan gambar poster di atas! Tuliskan <strong>satu kalimat</strong> ajakan yang sesuai dengan gambar poster tersebut!",
+        modelAnswer: "Ayo kita hemat air dengan mematikan keran setelah selesai digunakan!",
+        keyConcepts: [
+          "Sesuai tema gambar poster (menghemat air / mematikan keran)",
+          "Berbentuk kalimat ajakan atau imbauan yang jelas",
+          "Bahasa santun, singkat, dan mudah dipahami"
+        ],
+        theory: "Kalimat poster sebaiknya langsung mengajak pembaca melakukan tindakan positif sesuai gambar."
+      },
+      {
+        id: "e_es_5", number: 30, kisiNo: 30, type: "esai", chapter: "bab3",
+        indicator: "Disajikan kalimat aktif murid dapat mengubah kalimat aktif menjadi kalimat pasif",
+        stimulus: `<div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs sm:text-sm text-slate-800">Kalimat Aktif: <strong>"Adik membaca buku cerita di kamar."</strong></div>`,
+        question: "Ubahlah kalimat aktif di atas menjadi <strong>kalimat pasif</strong>!",
+        modelAnswer: "Buku cerita dibaca oleh Adik di kamar.",
+        keyConcepts: [
+          "Objek ('buku cerita') menjadi subjek di awal kalimat",
+          "Predikat aktif ('membaca') diubah menjadi bentuk pasif ('dibaca')",
+          "Pelaku ('oleh Adik' / 'Adik') dan keterangan ('di kamar') tersusun tepat"
+        ],
+        theory: "Tukar posisi Objek ke depan kalimat dan ubah awalan <strong>me-</strong> pada kata kerja menjadi <strong>di-</strong> (membaca → dibaca)."
+      }
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = "bi_kls3_sas_quiz_v1";
+    const API_KEY_STORAGE = "bi_kls3_gemini_apikey";
+
+    let state = {
+      view: "home", // 'home' | 'practice' | 'exam'
+      practiceFilterChapter: "all",
+      practiceFilterType: "all",
+      practiceCurrentIndex: 0,
+      practiceAnswers: {}, // { qId: { value, checked, isCorrect, showAllOptions, aiEval, selfChecked: [] } }
+      examStarted: false,
+      examSubmitted: false,
+      examCurrentIndex: 0,
+      examSecondsLeft: 3600,
+      examAnswers: {}, // { qId: { value, aiEval, selfChecked: [] } }
+      tutorOpen: false,
+      tutorChats: {} // { qId: [ { role, text } ] }
+    };
+
+    let examInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, tutorOpen: false };
+        }
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          view: state.view,
+          practiceFilterChapter: state.practiceFilterChapter,
+          practiceFilterType: state.practiceFilterType,
+          practiceCurrentIndex: state.practiceCurrentIndex,
+          practiceAnswers: state.practiceAnswers,
+          examStarted: state.examStarted,
+          examSubmitted: state.examSubmitted,
+          examCurrentIndex: state.examCurrentIndex,
+          examSecondsLeft: state.examSecondsLeft,
+          examAnswers: state.examAnswers,
+          tutorChats: state.tutorChats
+        }));
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function getApiKey() {
+      try { return localStorage.getItem(API_KEY_STORAGE) || ""; } catch (e) { return ""; }
+    }
+
+    function setApiKey(key) {
+      try {
+        if (key) localStorage.setItem(API_KEY_STORAGE, key.trim());
+        else localStorage.removeItem(API_KEY_STORAGE);
+      } catch (e) {}
+      updateApiDot();
+    }
+
+    function updateApiDot() {
+      const dot = document.getElementById("apiStatusDot");
+      if (!dot) return;
+      if (getApiKey()) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        dot.title = "Gemini API Key Aktif";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-slate-300";
+        dot.title = "Mode Offline / Self-Assessment";
+      }
+    }
+
+    // =========================================================================
+    // 5. UTILITIES (Toast, KaTeX, Normalization, Clipboard)
+    // =========================================================================
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const colors = {
+        info: "bg-slate-800 text-white",
+        success: "bg-emerald-600 text-white",
+        error: "bg-rose-600 text-white",
+        warning: "bg-amber-500 text-white"
+      };
+      el.className = `pointer-events-auto px-3.5 py-2 rounded-xl shadow-lg text-xs font-semibold ${colors[type] || colors.info} animate-fade`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2800);
+    }
+
+    function runKatex(rootEl) {
+      if (typeof renderMathInElement === "function" && rootEl) {
+        try {
+          renderMathInElement(rootEl, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+              { left: "\\(", right: "\\)", display: false },
+              { left: "\\[", right: "\\]", display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    function normalizeText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[.,!?"']/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function checkIsianCorrect(q, userVal) {
+      const norm = normalizeText(userVal);
+      if (!norm) return false;
+      return q.acceptableAnswers.some(ans => normalizeText(ans) === norm);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Kode HTML berhasil disalin ke clipboard!", "success");
+      } catch (e) {
+        showToast("Gagal menyalin otomatis. Gunakan tombol Unduh.", "error");
+      }
+      ta.remove();
+    }
+
+    function handleCopyHtml() {
+      const htmlContent = PRISTINE_HTML || ("<!DOCTYPE html>\n" + document.documentElement.outerHTML);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(htmlContent)
+          .then(() => showToast("Kode index.html mandiri berhasil disalin!", "success"))
+          .catch(() => copyTextFallback(htmlContent));
+      } else {
+        copyTextFallback(htmlContent);
+      }
+    }
+
+    function handleDownloadHtml() {
+      const htmlContent = PRISTINE_HTML || ("<!DOCTYPE html>\n" + document.documentElement.outerHTML);
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("File index.html berhasil diunduh!", "success");
+    }
+
+    // =========================================================================
+    // 6. GEMINI API INTEGRATION (Essay Evaluation & AI Tutor)
+    // =========================================================================
+    async function callGemini(promptText, expectJson = false) {
+      const apiKey = getApiKey();
+      if (!apiKey) throw new Error("NO_API_KEY");
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const body = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: expectJson ? { responseMimeType: "application/json", temperature: 0.3 } : { temperature: 0.5 }
+      };
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      if (expectJson) {
+        const cleaned = text.replace(/```json|```/g, "").trim();
+        return JSON.parse(cleaned);
+      }
+      return text;
+    }
+
+    async function evaluateEssayWithAI(q, userAnswer) {
+      const prompt = `Kamu adalah guru Bahasa Indonesia SD Kelas 3 yang ramah, objektif, dan mendidik.
+Evaluasi jawaban esai siswa secara SEMANTIK (berdasarkan makna dan esensi konsep kunci, bukan pencocokan kata persis; jawaban parafrase yang benar tetap mendapat nilai penuh).
+
+Pertanyaan: ${q.question.replace(/<[^>]+>/g, "")}
+Indikator Kisi-kisi: ${q.indicator}
+Jawaban Model Referensi: ${q.modelAnswer}
+Rubrik Konsep Kunci (Wajib dicek):
+${q.keyConcepts.map((c, i) => `${i + 1}. ${c}`).join("\n")}
+
+Jawaban Siswa: "${userAnswer}"
+
+Kembalikan HANYA JSON valid dengan struktur persis berikut:
+{
+  "score": <angka bulat 0 sampai 100>,
+  "correctPoints": ["poin yang sudah tepat dari jawaban siswa"],
+  "missingPoints": ["konsep penting yang masih terlewat atau kurang akurat"],
+  "feedback": "feedback konstruktif yang menyemangati siswa kelas 3 SD beserta contoh jawaban ideal singkat"
+}`;
+      return await callGemini(prompt, true);
+    }
+
+    // =========================================================================
+    // 7. RENDERING LOGIC
+    // =========================================================================
+    function updateNavButtons() {
+      const activeCls = "bg-white text-indigo-700 shadow-xs";
+      const inactiveCls = "text-slate-600 hover:text-slate-900";
+      const map = [
+        ["navHomeBtn", "home"],
+        ["navPracticeBtn", "practice"],
+        ["navExamBtn", "exam"],
+        ["navHomeBtnMobile", "home"],
+        ["navPracticeBtnMobile", "practice"],
+        ["navExamBtnMobile", "exam"]
+      ];
+      map.forEach(([id, target]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isActive = state.view === target;
+        if (id.includes("Mobile")) {
+          el.className = `flex-1 py-1 rounded-md text-xs font-semibold text-center transition-all ${isActive ? "bg-indigo-600 text-white shadow-xs" : "text-slate-600"}`;
+        } else {
+          el.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${isActive ? activeCls : inactiveCls}`;
+        }
+      });
+
+      const timerBadge = document.getElementById("examTimerBadge");
+      if (state.view === "exam" && state.examStarted && !state.examSubmitted) {
+        timerBadge.classList.remove("hidden");
+        timerBadge.classList.add("inline-flex");
+        document.getElementById("examTimerText").textContent = formatTime(state.examSecondsLeft);
+      } else {
+        timerBadge.classList.add("hidden");
+        timerBadge.classList.remove("inline-flex");
+      }
+    }
+
+    function getFilteredPracticeQuestions() {
+      return PRACTICE_QUESTIONS.filter(q => {
+        const matchChap = state.practiceFilterChapter === "all" || q.chapter === state.practiceFilterChapter;
+        const matchType = state.practiceFilterType === "all" || q.type === state.practiceFilterType;
+        return matchChap && matchType;
+      });
+    }
+
+    function render() {
+      updateNavButtons();
+      updateApiDot();
+      const app = document.getElementById("app");
+      if (state.view === "home") renderHome(app);
+      else if (state.view === "practice") renderPractice(app);
+      else if (state.view === "exam") renderExam(app);
+      runKatex(app);
+    }
+
+    // --- HOME / PETA MATERI VIEW ---
+    function renderHome(app) {
+      const totalPractice = PRACTICE_QUESTIONS.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      PRACTICE_QUESTIONS.forEach(q => {
+        const ans = state.practiceAnswers[q.id];
+        if (ans && ans.checked) {
+          answeredCount++;
+          if (q.type === "pg" && ans.isCorrect) correctCount++;
+          else if (q.type === "isian" && ans.isCorrect) correctCount++;
+          else if (q.type === "esai" && ((ans.aiEval && ans.aiEval.score >= 70) || (ans.selfChecked && ans.selfChecked.length >= Math.ceil(q.keyConcepts.length * 0.6)))) correctCount++;
+        }
+      });
+
+      app.innerHTML = `
+        <div class="space-y-5 animate-fade">
+          <!-- Hero Summary Banner -->
+          <div class="bg-gradient-to-br from-indigo-600 to-blue-700 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5 max-w-2xl">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold">
+                <span>📘</span> Kisi-Kisi SAS Ganjil • Tahun Pelajaran 2026/2027
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Latihan &amp; Simulasi Bahasa Indonesia Kelas 3</h2>
+              <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+                Seluruh 30 indikator soal (15 Pilihan Ganda, 10 Isian, 5 Esai) dipetakan lengkap dengan pembahasan teori langsung, bilah simbol cepat, penilaian esai semantik AI, dan Tutor AI.
+              </p>
+            </div>
+            <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
+              <button id="startPracticeHeroBtn" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs sm:text-sm shadow-sm transition-colors">
+                Mulai Latihan →
+              </button>
+              <button id="startExamHeroBtn" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs sm:text-sm shadow-sm transition-colors">
+                ⏱ Simulasi Ujian
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Stats Row -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Total Indikator</div>
+              <div class="text-xl font-extrabold text-slate-900 mt-0.5">30 Soal</div>
+              <div class="text-[11px] text-slate-500">15 PG • 10 Isian • 5 Esai</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Progres Latihan</div>
+              <div class="text-xl font-extrabold text-indigo-600 mt-0.5">${answeredCount} / ${totalPractice}</div>
+              <div class="w-full bg-slate-100 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                <div class="bg-indigo-600 h-full rounded-full" style="width:${Math.round((answeredCount / totalPractice) * 100)}%"></div>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Jawaban Tepat</div>
+              <div class="text-xl font-extrabold text-emerald-600 mt-0.5">${correctCount} Soal</div>
+              <div class="text-[11px] text-slate-500">${answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0}% akurasi latihan</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+              <div class="text-[11px] font-semibold text-slate-500">Status Penilai AI</div>
+              <div class="text-sm font-bold mt-1 ${getApiKey() ? "text-emerald-600" : "text-amber-600"}">
+                ${getApiKey() ? "✓ Gemini API Aktif" : "Mode Self-Assessment"}
+              </div>
+              <button id="homeConfigApiBtn" class="text-[11px] text-indigo-600 hover:underline font-semibold mt-0.5">Atur API Key (⚙️)</button>
+            </div>
+          </div>
+
+          <!-- Chapter Mapping Cards -->
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-3">Pemetaan Materi per Bab (Sesuai Kisi-Kisi)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${CHAPTERS.map(ch => {
+                const chQs = PRACTICE_QUESTIONS.filter(q => q.chapter === ch.id);
+                const chDone = chQs.filter(q => state.practiceAnswers[q.id]?.checked).length;
+                const badgeColors = {
+                  amber: "bg-amber-100 text-amber-800 border-amber-200",
+                  indigo: "bg-indigo-100 text-indigo-800 border-indigo-200",
+                  emerald: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                  rose: "bg-rose-100 text-rose-800 border-rose-200"
+                };
+                return `
+                  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col justify-between gap-3 hover:border-indigo-300 transition-colors">
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeColors[ch.color]}">${chQs.length} Soal</span>
+                        <span class="text-xs font-semibold text-slate-500">${chDone}/${chQs.length} selesai</span>
+                      </div>
+                      <h4 class="text-sm sm:text-base font-bold text-slate-900">${ch.name}</h4>
+                      <p class="text-xs text-slate-600 leading-relaxed">${ch.desc}</p>
+                    </div>
+                    <button data-goto-chapter="${ch.id}" class="goto-chapter-btn w-full py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-bold transition-colors">
+                      Latihan ${ch.name.split(":")[0]} →
+                    </button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("startPracticeHeroBtn").addEventListener("click", () => {
+        state.view = "practice";
+        saveState();
+        render();
+      });
+      document.getElementById("startExamHeroBtn").addEventListener("click", () => {
+        state.view = "exam";
+        saveState();
+        render();
+      });
+      document.getElementById("homeConfigApiBtn").addEventListener("click", openSettingsModal);
+      document.querySelectorAll(".goto-chapter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.practiceFilterChapter = btn.dataset.gotoChapter;
+          state.practiceFilterType = "all";
+          state.practiceCurrentIndex = 0;
+          state.view = "practice";
+          saveState();
+          render();
+        });
+      });
+    }
+
+    // --- PRACTICE MODE VIEW ---
+    function renderPractice(app) {
+      const list = getFilteredPracticeQuestions();
+      if (state.practiceCurrentIndex >= list.length) state.practiceCurrentIndex = 0;
+      const q = list[state.practiceCurrentIndex];
+
+      app.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start animate-fade">
+          <!-- Left Sidebar: Filters & Number Grid -->
+          <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs space-y-3 lg:sticky lg:top-20">
+            <div class="grid grid-cols-2 lg:grid-cols-1 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Filter Bab</label>
+                <select id="filterChapterSel" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 font-medium">
+                  <option value="all" ${state.practiceFilterChapter === "all" ? "selected" : ""}>Semua Bab (30 Soal)</option>
+                  ${CHAPTERS.map(c => `<option value="${c.id}" ${state.practiceFilterChapter === c.id ? "selected" : ""}>${c.name.split(":")[0]}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Jenis Soal</label>
+                <select id="filterTypeSel" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 font-medium">
+                  <option value="all" ${state.practiceFilterType === "all" ? "selected" : ""}>Semua Jenis</option>
+                  <option value="pg" ${state.practiceFilterType === "pg" ? "selected" : ""}>Pilihan Ganda (15)</option>
+                  <option value="isian" ${state.practiceFilterType === "isian" ? "selected" : ""}>Isian Singkat (10)</option>
+                  <option value="esai" ${state.practiceFilterType === "esai" ? "selected" : ""}>Esai (5)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1.5">
+                <span>Navigasi Nomor (${list.length})</span>
+                <span>Hijau = Benar</span>
+              </div>
+              <div class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-1.5">
+                ${list.map((item, idx) => {
+                  const ans = state.practiceAnswers[item.id];
+                  let cls = "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200";
+                  if (ans && ans.checked) {
+                    if (item.type === "esai") cls = "bg-indigo-100 text-indigo-800 border-indigo-300";
+                    else cls = ans.isCorrect ? "bg-emerald-100 text-emerald-800 border-emerald-300" : "bg-rose-100 text-rose-800 border-rose-300";
+                  }
+                  if (idx === state.practiceCurrentIndex) cls += " ring-2 ring-indigo-600 font-extrabold";
+                  return `<button data-p-idx="${idx}" class="p-nav-btn h-8 rounded-lg border text-xs font-semibold transition-all ${cls}">${item.number}</button>`;
+                }).join("")}
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Question Area -->
+          <section class="lg:col-span-8 xl:col-span-9 space-y-3">
+            ${q ? renderQuestionCard(q, state.practiceAnswers[q.id] || {}, false, state.practiceCurrentIndex, list.length) : `<div class="p-8 bg-white rounded-2xl text-center text-sm text-slate-500">Tidak ada soal pada filter ini.</div>`}
+          </section>
+        </div>
+      `;
+
+      document.getElementById("filterChapterSel").addEventListener("change", (e) => {
+        state.practiceFilterChapter = e.target.value;
+        state.practiceCurrentIndex = 0;
+        saveState();
+        render();
+      });
+      document.getElementById("filterTypeSel").addEventListener("change", (e) => {
+        state.practiceFilterType = e.target.value;
+        state.practiceCurrentIndex = 0;
+        saveState();
+        render();
+      });
+      document.querySelectorAll(".p-nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.practiceCurrentIndex = Number(btn.dataset.pIdx);
+          saveState();
+          render();
+        });
+      });
+
+      if (q) attachQuestionListeners(q, false, list.length);
+    }
+
+    // --- EXAM SIMULATION VIEW ---
+    function renderExam(app) {
+      if (!state.examStarted) {
+        app.innerHTML = `
+          <div class="max-w-xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 text-center animate-fade mt-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mx-auto">⏱</div>
+            <h2 class="text-xl font-extrabold text-slate-900">Mode Simulasi Ujian (60 Menit)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Anda akan mengerjakan <strong>30 soal variasi baru</strong> (15 Pilihan Ganda, 10 Isian, 5 Esai) yang disusun sesuai kisi-kisi SAS Ganjil Bahasa Indonesia Kelas 3. Selama ujian berlangsung, pembahasan disembunyikan dan seluruh jawaban esai akan dievaluasi di halaman hasil akhir.
+            </p>
+            <div class="flex justify-center gap-3 pt-2">
+              <button id="startExamNowBtn" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-colors">
+                Mulai Ujian Sekarang
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById("startExamNowBtn").addEventListener("click", () => {
+          state.examStarted = true;
+          state.examSubmitted = false;
+          state.examSecondsLeft = 3600;
+          state.examCurrentIndex = 0;
+          state.examAnswers = {};
+          saveState();
+          startExamTimer();
+          render();
+        });
+        return;
+      }
+
+      if (state.examSubmitted) {
+        renderExamResults(app);
+        return;
+      }
+
+      const q = EXAM_QUESTIONS[state.examCurrentIndex] || EXAM_QUESTIONS[0];
+      const answeredCount = EXAM_QUESTIONS.filter(item => {
+        const a = state.examAnswers[item.id];
+        return a && a.value !== undefined && String(a.value).trim() !== "";
+      }).length;
+
+      app.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start animate-fade">
+          <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs space-y-3 lg:sticky lg:top-20">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">Progres Ujian</span>
+              <span class="text-xs font-bold text-indigo-600">${answeredCount}/30 terjawab</span>
+            </div>
+            <div class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-1.5">
+              ${EXAM_QUESTIONS.map((item, idx) => {
+                const a = state.examAnswers[item.id];
+                const hasVal = a && a.value !== undefined && String(a.value).trim() !== "";
+                let cls = hasVal ? "bg-indigo-100 text-indigo-800 border-indigo-300" : "bg-slate-100 text-slate-700 border-slate-200";
+                if (idx === state.examCurrentIndex) cls += " ring-2 ring-indigo-600 font-extrabold";
+                return `<button data-e-idx="${idx}" class="e-nav-btn h-8 rounded-lg border text-xs font-semibold transition-all ${cls}">${item.number}</button>`;
+              }).join("")}
+            </div>
+            <button id="finishExamBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
+              ✓ Selesai &amp; Kumpulkan Ujian
+            </button>
+          </aside>
+
+          <section class="lg:col-span-8 xl:col-span-9 space-y-3">
+            ${renderQuestionCard(q, state.examAnswers[q.id] || {}, true, state.examCurrentIndex, EXAM_QUESTIONS.length)}
+          </section>
+        </div>
+      `;
+
+      document.querySelectorAll(".e-nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.examCurrentIndex = Number(btn.dataset.eIdx);
+          saveState();
+          render();
+        });
+      });
+      document.getElementById("finishExamBtn").addEventListener("click", submitExam);
+      attachQuestionListeners(q, true, EXAM_QUESTIONS.length);
+    }
+
+    function startExamTimer() {
+      if (examInterval) clearInterval(examInterval);
+      examInterval = setInterval(() => {
+        if (!state.examStarted || state.examSubmitted) {
+          clearInterval(examInterval);
+          return;
+        }
+        state.examSecondsLeft--;
+        const timerEl = document.getElementById("examTimerText");
+        if (timerEl) timerEl.textContent = formatTime(Math.max(0, state.examSecondsLeft));
+        if (state.examSecondsLeft % 5 === 0) saveState();
+        if (state.examSecondsLeft <= 0) {
+          clearInterval(examInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function submitExam() {
+      if (examInterval) clearInterval(examInterval);
+      state.examSubmitted = true;
+      saveState();
+      render();
+      showToast("Ujian selesai! Berikut hasil dan pembahasan lengkap.", "success");
+    }
+
+    // --- SHARED QUESTION CARD RENDERER ---
+    function renderQuestionCard(q, ans, isExam, idx, total) {
+      const typeLabel = q.type === "pg" ? "Pilihan Ganda" : q.type === "isian" ? "Isian Singkat" : "Esai";
+      const chapterObj = CHAPTERS.find(c => c.id === q.chapter);
+      const showFeedback = !isExam && ans.checked;
+
+      let bodyHtml = "";
+
+      if (q.type === "pg") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHtml = `
+          <div class="space-y-2">
+            ${q.options.map((opt, oIdx) => {
+              const isSelected = ans.value === oIdx;
+              let btnCls = "border-slate-200 bg-white hover:bg-slate-50 text-slate-800";
+              if (isExam && isSelected) {
+                btnCls = "border-indigo-600 bg-indigo-50 text-indigo-900 ring-1 ring-indigo-600";
+              } else if (showFeedback) {
+                if (oIdx === q.correctIndex) btnCls = "border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500";
+                else if (isSelected && oIdx !== q.correctIndex) btnCls = "border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500";
+              }
+              return `
+                <button data-opt-idx="${oIdx}" class="pg-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 transition-all ${btnCls}">
+                  <span class="w-6 h-6 rounded-lg border border-current/20 flex items-center justify-center font-bold text-xs shrink-0">${letters[oIdx]}</span>
+                  <span class="flex-1 pt-0.5">${opt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.type === "isian") {
+        bodyHtml = `
+          <div class="space-y-2.5">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="isianInput" type="text" value="${escapeHtml(ans.value || "")}" placeholder="Ketik jawaban singkat Anda di sini..." class="flex-1 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              ${!isExam ? `<button id="checkIsianBtn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shrink-0 transition-colors">Periksa Jawaban</button>` : ""}
+            </div>
+          </div>
+        `;
+      } else if (q.type === "esai") {
+        const symbols = ["×", "÷", "²", "³", "√", "±", "≈", "→", "°", "Δ", "π"];
+        bodyHtml = `
+          <div class="space-y-2">
+            <!-- Quick Symbol Toolbar -->
+            <div class="flex flex-wrap items-center gap-1 p-1.5 bg-slate-100 rounded-xl border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-500 px-1.5">Simbol:</span>
+              ${symbols.map(sym => `<button type="button" data-sym="${sym}" class="sym-btn w-7 h-7 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-xs font-bold text-slate-700 transition-colors">${sym}</button>`).join("")}
+            </div>
+            <textarea id="esaiInput" rows="4" placeholder="Tuliskan jawaban esai Anda dengan kalimat yang jelas..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(ans.value || "")}</textarea>
+            ${!isExam ? `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button id="evalEssayBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors flex items-center gap-1.5">
+                  <span>✨</span>
+                  <span>${getApiKey() ? "Periksa & Nilai dengan AI" : "Periksa Jawaban (Self-Assessment)"}</span>
+                </button>
+                <span class="text-[11px] text-slate-500">${getApiKey() ? "Penilaian semantik aktif via Gemini API" : "Tanpa API Key: menggunakan rubrik mandiri"}</span>
+              </div>
+            ` : `<p class="text-[11px] text-slate-500">Jawaban esai Anda otomatis tersimpan dan akan dinilai setelah ujian selesai.</p>`}
+          </div>
+        `;
+      }
+
+      // Feedback & Theory Box (Practice Mode Only)
+      let feedbackHtml = "";
+      if (showFeedback) {
+        if (q.type === "pg") {
+          const letters = ["A", "B", "C", "D"];
+          const selectedIdx = ans.value;
+          const isOk = ans.isCorrect;
+          feedbackHtml = `
+            <div class="rounded-xl border p-3.5 space-y-2.5 ${isOk ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-extrabold ${isOk ? "text-emerald-800" : "text-rose-800"}">
+                  ${isOk ? "✓ Jawaban Benar!" : `✕ Kurang Tepat (Jawaban Benar: ${letters[q.correctIndex]})`}
+                </span>
+                <button id="toggleAllOptionsBtn" class="text-[11px] font-bold underline text-slate-700 hover:text-indigo-700">
+                  ${ans.showAllOptions ? "Sembunyikan Bedah Pilihan" : "Bedah Semua Pilihan (A–D)"}
+                </button>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">${q.optionAnalysis[selectedIdx]}</p>
+              ${ans.showAllOptions ? `
+                <div class="pt-2 border-t border-slate-200/80 space-y-1.5 text-xs">
+                  ${q.options.map((_, i) => `
+                    <div class="p-2 rounded-lg ${i === q.correctIndex ? "bg-emerald-100/70 text-emerald-900" : "bg-white/80 text-slate-700"}">
+                      <strong>${letters[i]}:</strong> ${q.optionAnalysis[i]}
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+          `;
+        } else if (q.type === "isian") {
+          const isOk = ans.isCorrect;
+          feedbackHtml = `
+            <div class="rounded-xl border p-3.5 space-y-1 ${isOk ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"}">
+              <div class="text-xs sm:text-sm font-extrabold ${isOk ? "text-emerald-800" : "text-rose-800"}">
+                ${isOk ? "✓ Jawaban Tepat!" : "✕ Belum Tepat"}
+              </div>
+              <p class="text-xs text-slate-700">Kunci Jawaban: <strong>${q.modelAnswer}</strong></p>
+            </div>
+          `;
+        } else if (q.type === "esai") {
+          feedbackHtml = renderEssayEvaluationBox(q, ans, false);
+        }
+
+        // Direct Theory Box (Sesuai Kisi-Kisi)
+        feedbackHtml += `
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5 space-y-1">
+            <div class="text-[11px] font-bold uppercase tracking-wide text-indigo-700">📚 Konsep Teori &amp; Kisi-Kisi (No. ${q.kisiNo})</div>
+            <p class="text-xs text-slate-700 leading-relaxed"><strong>Indikator:</strong> ${q.indicator}</p>
+            <p class="text-xs text-slate-800 leading-relaxed">${q.theory}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">Soal ${q.number}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">${typeLabel}</span>
+              <span class="text-[11px] text-slate-500 hidden sm:inline">${chapterObj ? chapterObj.name.split(":")[0] : ""}</span>
+            </div>
+            ${!isExam ? `
+              <button id="openTutorBtn" class="px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs font-bold transition-colors flex items-center gap-1.5">
+                <span>🤖</span> Tutor AI
+              </button>
+            ` : `<span class="text-[11px] font-semibold text-slate-400">Indikator #${q.kisiNo}</span>`}
+          </div>
+
+          ${q.stimulus ? `<div>${q.stimulus}</div>` : ""}
+
+          <div class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+            ${q.question}
+          </div>
+
+          ${bodyHtml}
+          ${feedbackHtml}
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+            <button id="prevQBtn" ${idx === 0 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition-colors">
+              ← Sebelumnya
+            </button>
+            <span class="text-xs text-slate-500 font-medium">${idx + 1} / ${total}</span>
+            <button id="nextQBtn" ${idx >= total - 1 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold disabled:opacity-40 transition-colors">
+              Berikutnya →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEssayEvaluationBox(q, ans, isExamResult) {
+      if (ans.aiLoading) {
+        return `<div class="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50 text-xs font-semibold text-indigo-700">⏳ Sedang menilai jawaban esai secara semantik dengan Gemini AI...</div>`;
+      }
+      if (ans.aiEval) {
+        const ev = ans.aiEval;
+        return `
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-emerald-900 text-sm">✨ Hasil Penilaian Semantik AI</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold">Skor: ${ev.score}/100</span>
+            </div>
+            ${ev.correctPoints?.length ? `<div><strong class="text-emerald-800">✓ Poin yang sudah tepat:</strong><ul class="list-disc pl-4 mt-0.5 text-slate-700">${ev.correctPoints.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>` : ""}
+            ${ev.missingPoints?.length ? `<div><strong class="text-amber-800">⚠ Konsep yang masih terlewat:</strong><ul class="list-disc pl-4 mt-0.5 text-slate-700">${ev.missingPoints.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>` : ""}
+            <div class="p-2.5 bg-white rounded-lg border border-emerald-200 text-slate-800 leading-relaxed">
+              <strong>💬 Feedback Tutor:</strong> ${escapeHtml(ev.feedback)}
+            </div>
+          </div>
+        `;
+      }
+      // Fallback Self-Assessment Checklist
+      const checkedIndices = ans.selfChecked || [];
+      const selfScore = Math.round((checkedIndices.length / q.keyConcepts.length) * 100);
+      return `
+        <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-amber-900">📝 Penilaian Mandiri (Self-Assessment)</span>
+            <span class="px-2 py-0.5 rounded-lg bg-amber-600 text-white font-bold">Skor Mandiri: ${selfScore}/100</span>
+          </div>
+          <div class="p-2.5 bg-white rounded-lg border border-amber-200 text-slate-800 whitespace-pre-line">
+            <strong>Contoh Jawaban Model:</strong><br>${escapeHtml(q.modelAnswer)}
+          </div>
+          <div class="space-y-1">
+            <div class="font-semibold text-amber-900">Centang konsep kunci yang sudah ada di jawabanmu:</div>
+            ${q.keyConcepts.map((kc, kIdx) => `
+              <label class="flex items-start gap-2 cursor-pointer p-1.5 rounded-lg hover:bg-amber-100/60">
+                <input type="checkbox" data-kc-idx="${kIdx}" data-qid="${q.id}" class="kc-checkbox mt-0.5 accent-indigo-600" ${checkedIndices.includes(kIdx) ? "checked" : ""} />
+                <span class="text-slate-700">${escapeHtml(kc)}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function attachQuestionListeners(q, isExam, total) {
+      const store = isExam ? state.examAnswers : state.practiceAnswers;
+      if (!store[q.id]) store[q.id] = {};
+
+      if (q.type === "pg") {
+        document.querySelectorAll(".pg-opt-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const optIdx = Number(btn.dataset.optIdx);
+            store[q.id].value = optIdx;
+            if (!isExam) {
+              store[q.id].checked = true;
+              store[q.id].isCorrect = optIdx === q.correctIndex;
+            }
+            saveState();
+            render();
+          });
+        });
+        const toggleBtn = document.getElementById("toggleAllOptionsBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            store[q.id].showAllOptions = !store[q.id].showAllOptions;
+            saveState();
+            render();
+          });
+        }
+      } else if (q.type === "isian") {
+        const inp = document.getElementById("isianInput");
+        inp.addEventListener("input", () => {
+          store[q.id].value = inp.value;
+          saveState();
+        });
+        const checkBtn = document.getElementById("checkIsianBtn");
+        if (checkBtn) {
+          checkBtn.addEventListener("click", () => {
+            if (!inp.value.trim()) {
+              showToast("Ketik jawaban singkat terlebih dahulu.", "warning");
+              return;
+            }
+            store[q.id].value = inp.value;
+            store[q.id].checked = true;
+            store[q.id].isCorrect = checkIsianCorrect(q, inp.value);
+            saveState();
+            render();
+          });
+        }
+      } else if (q.type === "esai") {
+        const ta = document.getElementById("esaiInput");
+        ta.addEventListener("input", () => {
+          store[q.id].value = ta.value;
+          saveState();
+        });
+        document.querySelectorAll(".sym-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const sym = btn.dataset.sym;
+            const start = ta.selectionStart || ta.value.length;
+            const end = ta.selectionEnd || ta.value.length;
+            ta.value = ta.value.slice(0, start) + sym + ta.value.slice(end);
+            ta.focus();
+            ta.setSelectionRange(start + sym.length, start + sym.length);
+            store[q.id].value = ta.value;
+            saveState();
+          });
+        });
+        const evalBtn = document.getElementById("evalEssayBtn");
+        if (evalBtn) {
+          evalBtn.addEventListener("click", async () => {
+            if (!ta.value.trim()) {
+              showToast("Tuliskan jawaban esai terlebih dahulu.", "warning");
+              return;
+            }
+            store[q.id].value = ta.value;
+            store[q.id].checked = true;
+            if (getApiKey()) {
+              store[q.id].aiLoading = true;
+              render();
+              try {
+                store[q.id].aiEval = await evaluateEssayWithAI(q, ta.value);
+              } catch (err) {
+                showToast("Gagal terhubung ke Gemini API, beralih ke Self-Assessment.", "warning");
+                store[q.id].aiEval = null;
+              }
+              store[q.id].aiLoading = false;
+            }
+            saveState();
+            render();
+          });
+        }
+      }
+
+      // Self-assessment checkboxes
+      document.querySelectorAll(".kc-checkbox").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const kIdx = Number(cb.dataset.kcIdx);
+          const cur = store[q.id].selfChecked || [];
+          if (cb.checked && !cur.includes(kIdx)) cur.push(kIdx);
+          else if (!cb.checked) store[q.id].selfChecked = cur.filter(x => x !== kIdx);
+          if (cb.checked) store[q.id].selfChecked = cur;
+          saveState();
+          render();
+        });
+      });
+
+      // Navigation
+      const prevBtn = document.getElementById("prevQBtn");
+      const nextBtn = document.getElementById("nextQBtn");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          if (isExam && state.examCurrentIndex > 0) state.examCurrentIndex--;
+          else if (!isExam && state.practiceCurrentIndex > 0) state.practiceCurrentIndex--;
+          saveState();
+          render();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          if (isExam && state.examCurrentIndex < total - 1) state.examCurrentIndex++;
+          else if (!isExam && state.practiceCurrentIndex < total - 1) state.practiceCurrentIndex++;
+          saveState();
+          render();
+        });
+      }
+
+      const tutorBtn = document.getElementById("openTutorBtn");
+      if (tutorBtn) tutorBtn.addEventListener("click", () => openTutorPanel(q));
+    }
+
+    // --- EXAM RESULTS & POST-EXAM ESSAY EVALUATION ---
+    function renderExamResults(app) {
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+      EXAM_QUESTIONS.forEach(q => {
+        const a = state.examAnswers[q.id];
+        if (q.type === "pg" && a && a.value === q.correctIndex) pgCorrect++;
+        if (q.type === "isian" && a && checkIsianCorrect(q, a.value)) isianCorrect++;
+      });
+      const pgScore = Math.round((pgCorrect / 15) * 100);
+      const isianScore = Math.round((isianCorrect / 10) * 100);
+
+      app.innerHTML = `
+        <div class="space-y-5 animate-fade">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Hasil Simulasi Ujian (30 Soal)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Pilihan Ganda: ${pgCorrect}/15 (${pgScore}%) • Isian Singkat: ${isianCorrect}/10 (${isianScore}%)</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${getApiKey() ? `<button id="batchEvalEssaysBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs">✨ Nilai Semua Esai dengan AI</button>` : ""}
+              <button id="retakeExamBtn" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold">↺ Ulangi Simulasi</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${EXAM_QUESTIONS.map(q => {
+              const a = state.examAnswers[q.id] || {};
+              let statusBadge = "";
+              let detailHtml = "";
+              if (q.type === "pg") {
+                const ok = a.value === q.correctIndex;
+                const letters = ["A", "B", "C", "D"];
+                statusBadge = ok ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Benar</span>` : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Salah</span>`;
+                detailHtml = `<p class="text-xs text-slate-700">Jawabanmu: <strong>${a.value !== undefined ? letters[a.value] : "Kosong"}</strong> • Kunci: <strong>${letters[q.correctIndex]}</strong> (${q.options[q.correctIndex]})</p>`;
+              } else if (q.type === "isian") {
+                const ok = checkIsianCorrect(q, a.value);
+                statusBadge = ok ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Benar</span>` : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Salah</span>`;
+                detailHtml = `<p class="text-xs text-slate-700">Jawabanmu: <strong>${escapeHtml(a.value || "Kosong")}</strong> • Kunci: <strong>${q.modelAnswer}</strong></p>`;
+              } else {
+                statusBadge = `<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">Esai</span>`;
+                detailHtml = `
+                  <div class="text-xs text-slate-700 p-2.5 bg-slate-50 rounded-lg border border-slate-200 mb-2"><strong>Jawabanmu:</strong> ${escapeHtml(a.value || "(Tidak dijawab)")}</div>
+                  ${renderEssayEvaluationBox(q, a, true)}
+                `;
+              }
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-900">Soal ${q.number} (Indikator #${q.kisiNo})</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="text-xs sm:text-sm font-medium text-slate-800">${q.question}</div>
+                  ${detailHtml}
+                  <div class="p-2.5 rounded-lg bg-indigo-50/60 border border-indigo-100 text-xs text-slate-700">
+                    <strong>Teori:</strong> ${q.theory}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("retakeExamBtn").addEventListener("click", () => {
+        state.examStarted = false;
+        state.examSubmitted = false;
+        state.examAnswers = {};
+        saveState();
+        render();
+      });
+
+      const batchBtn = document.getElementById("batchEvalEssaysBtn");
+      if (batchBtn) {
+        batchBtn.addEventListener("click", async () => {
+          const essays = EXAM_QUESTIONS.filter(q => q.type === "esai");
+          for (const eq of essays) {
+            const ans = state.examAnswers[eq.id] || {};
+            if (!ans.value || !ans.value.trim()) continue;
+            ans.aiLoading = true;
+            state.examAnswers[eq.id] = ans;
+            render();
+            try {
+              ans.aiEval = await evaluateEssayWithAI(eq, ans.value);
+            } catch (e) {
+              showToast(`Gagal menilai Esai Soal ${eq.number}`, "warning");
+            }
+            ans.aiLoading = false;
+          }
+          saveState();
+          render();
+          showToast("Penilaian esai selesai!", "success");
+        });
+      }
+
+      document.querySelectorAll(".kc-checkbox").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const qId = cb.dataset.qid;
+          const kIdx = Number(cb.dataset.kcIdx);
+          if (!state.examAnswers[qId]) state.examAnswers[qId] = {};
+          const cur = state.examAnswers[qId].selfChecked || [];
+          if (cb.checked && !cur.includes(kIdx)) cur.push(kIdx);
+          else if (!cb.checked) state.examAnswers[qId].selfChecked = cur.filter(x => x !== kIdx);
+          if (cb.checked) state.examAnswers[qId].selfChecked = cur;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 8. AI TUTOR PANEL LOGIC
+    // =========================================================================
+    let activeTutorQuestion = null;
+
+    function openTutorPanel(q) {
+      activeTutorQuestion = q;
+      document.getElementById("tutorContextLabel").textContent = `Soal ${q.number} • Indikator #${q.kisiNo}`;
+      document.getElementById("tutorOverlay").classList.remove("hidden");
+      document.getElementById("tutorDrawer").classList.remove("translate-x-full");
+      renderTutorMessages();
+    }
+
+    function closeTutorPanel() {
+      document.getElementById("tutorOverlay").classList.add("hidden");
+      document.getElementById("tutorDrawer").classList.add("translate-x-full");
+    }
+
+    function renderTutorMessages() {
+      const box = document.getElementById("tutorMessages");
+      if (!activeTutorQuestion) return;
+      const msgs = state.tutorChats[activeTutorQuestion.id] || [];
+      if (msgs.length === 0) {
+        box.innerHTML = `
+          <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 leading-relaxed">
+            Halo! Aku <strong>Tutor AI</strong>. Aku sudah membaca <strong>Soal ${activeTutorQuestion.number}</strong> dan materi kisi-kisinya. Pilih pertanyaan cepat di bawah atau ketik pertanyaanmu sendiri!
+          </div>
+        `;
+      } else {
+        box.innerHTML = msgs.map(m => `
+          <div class="flex ${m.role === "user" ? "justify-end" : "justify-start"}">
+            <div class="max-w-[85%] px-3 py-2 rounded-xl text-xs leading-relaxed whitespace-pre-line ${m.role === "user" ? "bg-indigo-600 text-white" : "bg-white border border-slate-200 text-slate-800"}">
+              ${escapeHtml(m.text)}
+            </div>
+          </div>
+        `).join("");
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendTutorMessage(text) {
+      if (!activeTutorQuestion || !text.trim()) return;
+      const q = activeTutorQuestion;
+      if (!state.tutorChats[q.id]) state.tutorChats[q.id] = [];
+      state.tutorChats[q.id].push({ role: "user", text: text.trim() });
+      renderTutorMessages();
+
+      const ans = state.practiceAnswers[q.id] || {};
+      if (!getApiKey()) {
+        state.tutorChats[q.id].push({
+          role: "ai",
+          text: `Mode Offline (Belum ada API Key):\n\nRingkasan Materi Soal ${q.number}:\n${q.theory.replace(/<[^>]+>/g, "")}\n\nUntuk diskusi interaktif penuh, masukkan Gemini API Key di menu Pengaturan (⚙️).`
+        });
+        saveState();
+        renderTutorMessages();
+        return;
+      }
+
+      state.tutorChats[q.id].push({ role: "ai", text: "⏳ Sedang berpikir..." });
+      renderTutorMessages();
+
+      try {
+        const prompt = `Kamu adalah Tutor AI Bahasa Indonesia untuk siswa kelas 3 SD yang ramah, sabar, dan mudah dipahami.
+Konteks Soal ${q.number}:
+- Indikator: ${q.indicator}
+- Pertanyaan: ${q.question.replace(/<[^>]+>/g, "")}
+- Jawaban Siswa Saat Ini: ${ans.value !== undefined ? JSON.stringify(ans.value) : "Belum dijawab"}
+- Teori / Kisi-kisi: ${q.theory.replace(/<[^>]+>/g, "")}
+${q.modelAnswer ? `- Jawaban Model: ${q.modelAnswer}` : ""}
+
+Pertanyaan Siswa: "${text.trim()}"
+Jawablah secara singkat, hangat, dan jelas untuk anak kelas 3 SD.`;
+        const reply = await callGemini(prompt, false);
+        state.tutorChats[q.id][state.tutorChats[q.id].length - 1] = { role: "ai", text: reply };
+      } catch (e) {
+        state.tutorChats[q.id][state.tutorChats[q.id].length - 1] = { role: "ai", text: "Maaf, terjadi gangguan saat menghubungi Gemini API. Pastikan API Key valid dan koneksi internet aktif." };
+      }
+      saveState();
+      renderTutorMessages();
+    }
+
+    // =========================================================================
+    // 9. MODALS & GLOBAL EVENT LISTENERS
+    // =========================================================================
+    function openSettingsModal() {
+      document.getElementById("apiKeyInput").value = getApiKey();
+      const m = document.getElementById("settingsModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeSettingsModal() {
+      const m = document.getElementById("settingsModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function openResetModal() {
+      const m = document.getElementById("resetModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById("resetModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    // Bind Global Events
+    document.getElementById("navHomeBtn").addEventListener("click", () => { state.view = "home"; saveState(); render(); });
+    document.getElementById("navPracticeBtn").addEventListener("click", () => { state.view = "practice"; saveState(); render(); });
+    document.getElementById("navExamBtn").addEventListener("click", () => { state.view = "exam"; saveState(); render(); });
+    document.getElementById("navHomeBtnMobile").addEventListener("click", () => { state.view = "home"; saveState(); render(); });
+    document.getElementById("navPracticeBtnMobile").addEventListener("click", () => { state.view = "practice"; saveState(); render(); });
+    document.getElementById("navExamBtnMobile").addEventListener("click", () => { state.view = "exam"; saveState(); render(); });
+
+    document.getElementById("copyHtmlBtn").addEventListener("click", handleCopyHtml);
+    document.getElementById("copyHtmlBtnMobile").addEventListener("click", handleCopyHtml);
+    document.getElementById("downloadHtmlBtn").addEventListener("click", handleDownloadHtml);
+
+    document.getElementById("openSettingsBtn").addEventListener("click", openSettingsModal);
+    document.getElementById("closeSettingsBtn").addEventListener("click", closeSettingsModal);
+    document.getElementById("cancelSettingsBtn").addEventListener("click", closeSettingsModal);
+    document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
+      setApiKey(document.getElementById("apiKeyInput").value);
+      closeSettingsModal();
+      render();
+      showToast("Pengaturan Gemini API Key disimpan!", "success");
+    });
+    document.getElementById("clearApiKeyBtn").addEventListener("click", () => {
+      setApiKey("");
+      document.getElementById("apiKeyInput").value = "";
+      closeSettingsModal();
+      render();
+      showToast("API Key dihapus.", "info");
+    });
+
+    document.getElementById("openResetBtn").addEventListener("click", openResetModal);
+    document.getElementById("cancelResetBtn").addEventListener("click", closeResetModal);
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      if (examInterval) clearInterval(examInterval);
+      state = {
+        view: "home",
+        practiceFilterChapter: "all",
+        practiceFilterType: "all",
+        practiceCurrentIndex: 0,
+        practiceAnswers: {},
+        examStarted: false,
+        examSubmitted: false,
+        examCurrentIndex: 0,
+        examSecondsLeft: 3600,
+        examAnswers: {},
+        tutorOpen: false,
+        tutorChats: {}
+      };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      closeResetModal();
+      render();
+      showToast("Semua progres berhasil direset!", "success");
+    });
+
+    document.getElementById("closeTutorBtn").addEventListener("click", closeTutorPanel);
+    document.getElementById("tutorOverlay").addEventListener("click", closeTutorPanel);
+    document.getElementById("tutorForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("tutorInput");
+      const val = inp.value;
+      inp.value = "";
+      sendTutorMessage(val);
+    });
+    document.querySelectorAll(".quick-prompt-btn").forEach(btn => {
+      btn.addEventListener("click", () => sendTutorMessage(btn.dataset.quickPrompt));
+    });
+
+    // Initialize App
+    loadState();
+    if (state.view === "exam" && state.examStarted && !state.examSubmitted) {
+      startExamTimer();
+    }
+    render();
+  </script>
+</body>
+</html>
